@@ -1,6 +1,7 @@
 (function () {
   'use strict';
   function update() {
+    if (window.location.hash && window.location.hash !== '#/' && window.location.hash !== '#') return;
     const hero = document.querySelector('h1')?.closest('section');
     if (hero && !hero.querySelector('[data-final-pour-hero]')) {
       const column = hero.querySelector('.hidden.lg\\:flex');
