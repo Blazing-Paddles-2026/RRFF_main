@@ -27,7 +27,7 @@
 
   function donateBtn(label, cls) {
     return '<a class="c84-btn c84-btn-primary ' + (cls || '') + '" href="' + DONATE +
-      '" target="_blank" rel="noopener noreferrer">' + label + ' <span aria-hidden="true">&rsaquo;</span></a>';
+      '" target="_blank" rel="noopener noreferrer">' + label + '</a>';
   }
 
   var STAR = '<span class="c84-rule" aria-hidden="true"><i></i><b>&#10022;</b><i></i></span>';
@@ -51,7 +51,7 @@
             '<div class="c84-price-side"><p>Round Rock\u2019s firefighters serve our community every day. The Round Rock Fire Foundation exists to make sure they and their families don\u2019t face the unexpected alone.</p></div>',
           '</div>',
           '<div class="c84-cta-row">',
-            donateBtn('Join the 1884 Fund', 'c84-btn-lg'),
+            donateBtn('Subscribe now', 'c84-btn-lg'),
             '<a class="c84-btn c84-btn-ghost c84-btn-lg" href="#c84-how" data-c84-scroll="c84-how">How to join</a>',
           '</div>',
         '</div>',
@@ -94,6 +94,7 @@
           '<div>',
             '<h2 class="c84-gold-h">Be one of the first 100</h2>',
             '<p class="c84-gold-p">Join by <strong>December 1, 2026 at 11:59 p.m. Central</strong> to be one of the first 100 people building this fund. After December 1, giving continues &mdash; the launch window simply ends.</p>',
+            '<div class="c84-cta-row">', donateBtn('Subscribe now', 'c84-btn-lg'), '</div>',
           '</div>',
           '<div class="c84-gold-side">',
             '<div class="c84-cd" data-c84-cd>',
@@ -119,7 +120,7 @@
             '<li><span class="c84-step-n">2</span><h3>Choose</h3><p>Other Amount</p></li>',
             '<li class="c84-step-navy"><span class="c84-step-n">3</span><h3>Enter</h3><p class="c84-step-amt">$18.84</p></li>',
           '</ol>',
-          '<div class="c84-cta-row c84-center-row">', donateBtn('Join the 1884 Fund', 'c84-btn-xl'), '</div>',
+          '<div class="c84-cta-row c84-center-row">', donateBtn('Subscribe now', 'c84-btn-xl'), '</div>',
         '</div>',
       '</section>'
     ].join('');
@@ -142,7 +143,7 @@
           '<p class="c84-body">Help establish The 1884 Fund, our emergency-relief fund for Round Rock fire families, currently under development. <strong>1884: the year Round Rock\u2019s first fire company formed.</strong></p>',
           '<p class="c84-body" style="margin-top:12px">Join by December 1, 2026 at 11:59 p.m. Central to be one of the first 100 people building this fund.</p>',
           '<div class="c84-cta-row">',
-            donateBtn('Join the 1884 Fund', 'c84-btn-lg'),
+            donateBtn('Subscribe now', 'c84-btn-lg'),
             '<a class="c84-btn c84-btn-ghost c84-btn-lg" href="' + FUND + '">See the campaign</a>',
           '</div>',
           '<p class="c84-howto">How to join: ' + HOWTO + '</p>',
