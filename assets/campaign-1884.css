@@ -171,3 +171,67 @@
 @media (prefers-reduced-motion: reduce) {
   .c84 *, .c84 *::before, .c84 *::after { transition: none !important; animation: none !important; }
 }
+
+/* ---------- Flyer skin for the sections below the campaign (1884 Fund page only) ---------- */
+#c84-quote, #c84-feature, #c84-newsletter { font-variant-numeric: lining-nums; }
+
+/* Why It Matters — navy band, framed like the flyer */
+#c84-quote { background: #0b1f45 !important; border-top: 3px solid #b8903a !important; border-bottom: 0 !important;
+  padding: 88px 0 !important; }
+#c84-quote .rounded-xl { background: transparent !important; border: 1px solid #b8903a !important; border-radius: 0 !important;
+  outline: 1px solid rgba(217,180,100,0.45); outline-offset: -10px; text-align: center; padding: 56px 48px !important; box-shadow: none !important; }
+@media (max-width: 640px) { #c84-quote .rounded-xl { padding: 44px 24px !important; } }
+#c84-quote .rounded-xl > div:first-child { justify-content: center; }
+#c84-quote .rounded-xl > div:first-child span { font-family: 'Cinzel', Georgia, serif !important; color: #d9b464 !important;
+  font-size: 13px !important; letter-spacing: 0.32em !important; font-weight: 600 !important; }
+#c84-quote svg { color: #d9b464 !important; }
+#c84-quote blockquote { font-family: 'Cormorant Garamond', Georgia, serif !important; font-style: italic; font-weight: 500 !important;
+  color: #ffffff !important; font-size: clamp(24px, 3vw, 34px) !important; line-height: 1.4 !important; margin: 0 auto 28px !important; max-width: 760px; }
+#c84-quote blockquote::after { content: '\2726'; display: block; color: #b8903a; font-style: normal; font-size: 16px; margin-top: 22px; }
+#c84-quote p { font-family: 'Cormorant Garamond', Georgia, serif !important; color: #e9e0cc !important; font-size: 19px !important;
+  line-height: 1.55 !important; font-weight: 500; max-width: 680px; margin-left: auto; margin-right: auto; }
+#c84-quote .border-t { border-top: 1px solid rgba(217,180,100,0.45) !important; max-width: 420px; margin-left: auto; margin-right: auto; }
+#c84-quote .border-t p { font-family: 'Cinzel', Georgia, serif !important; font-style: normal !important; color: #d9b464 !important;
+  font-size: 12px !important; letter-spacing: 0.22em; text-transform: uppercase; }
+
+/* In the News — cream band with a framed card */
+#c84-feature { max-width: none !important; margin: 0 !important; padding: 80px 24px !important; background: #f6f0e4; border-top: 3px solid #b8903a; }
+#c84-feature > div { max-width: 760px; margin: 0 auto; background: #fbf7ee !important; border: 1px solid #b8903a !important; border-radius: 0 !important;
+  outline: 1px solid rgba(184,144,58,0.55); outline-offset: -9px; padding: 52px 40px !important; }
+#c84-feature span.text-gold { font-family: 'Cinzel', Georgia, serif !important; color: #0b1f45 !important; font-size: 13px !important;
+  letter-spacing: 0.32em !important; font-weight: 600 !important; }
+#c84-feature p { font-family: 'Cormorant Garamond', Georgia, serif !important; color: #0b1f45 !important; font-weight: 600;
+  font-size: clamp(22px, 2.6vw, 30px) !important; line-height: 1.4 !important; }
+#c84-feature .flex span { color: #0b1f45 !important; font-family: 'Cinzel', Georgia, serif !important; letter-spacing: 0.2em !important; }
+#c84-feature .flex span span { color: #8a6a24 !important; }
+#c84-feature a { color: #8a6a24 !important; font-family: 'Cinzel', Georgia, serif !important; font-size: 13px !important;
+  letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600 !important; }
+#c84-feature a:hover { color: #0b1f45 !important; }
+
+/* Stay Connected — cream band, navy type, framed form */
+#c84-newsletter { background: #efe6d4 !important; border-top: 1px solid rgba(184,144,58,0.55) !important; }
+#c84-newsletter .rrff-newsletter { background: transparent !important; }
+#c84-newsletter .rrff-newsletter-eyebrow { font-family: 'Cinzel', Georgia, serif !important; color: #0b1f45 !important;
+  letter-spacing: 0.32em !important; font-weight: 600 !important; }
+#c84-newsletter .rrff-newsletter-title { font-family: 'Cinzel', Georgia, serif !important; color: #0b1f45 !important; font-weight: 600 !important;
+  text-transform: uppercase; letter-spacing: 0.04em; font-size: clamp(26px, 3.4vw, 40px) !important; line-height: 1.2 !important; }
+#c84-newsletter .rrff-newsletter-title::after { content: '\2726'; display: block; color: #b8903a; font-size: 16px; margin-top: 16px; }
+#c84-newsletter .rrff-newsletter-lede { font-family: 'Cormorant Garamond', Georgia, serif !important; color: #1d2a44 !important;
+  font-size: 20px !important; font-weight: 500; }
+#c84-newsletter .rrff-newsletter-card { background: #fbf7ee !important; border: 1px solid #b8903a !important; border-radius: 0 !important;
+  box-shadow: none !important; outline: 1px solid rgba(184,144,58,0.55); outline-offset: -9px; }
+#c84-newsletter .rrff-newsletter-card::before { display: none !important; }
+#c84-newsletter .rrff-newsletter-field label { font-family: 'Cinzel', Georgia, serif !important; color: #0b1f45 !important; letter-spacing: 0.2em !important; }
+#c84-newsletter .rrff-optional { color: #4a5568 !important; font-family: 'Lato', system-ui, sans-serif !important; letter-spacing: 0 !important; }
+#c84-newsletter .rrff-newsletter-field input { background: #ffffff !important; color: #1d2a44 !important; border: 1px solid rgba(184,144,58,0.7) !important;
+  border-radius: 0 !important; box-shadow: none !important; }
+#c84-newsletter .rrff-newsletter-field input::placeholder { color: #8a8f99 !important; }
+#c84-newsletter .rrff-newsletter-field input:focus { border-color: #0b1f45 !important; box-shadow: 0 0 0 3px rgba(11,31,69,0.12) !important; }
+#c84-newsletter .rrff-icon { color: #8a6a24 !important; }
+#c84-newsletter .rrff-newsletter-submit { background: #0b1f45 !important; color: #ffffff !important; border: 1px solid #b8903a !important; border-radius: 0 !important;
+  box-shadow: inset 0 0 0 3px #0b1f45, inset 0 0 0 4px rgba(217,180,100,0.6) !important; font-family: 'Cinzel', Georgia, serif !important;
+  letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600 !important; }
+#c84-newsletter .rrff-newsletter-submit:hover { background: #13295a !important; }
+#c84-newsletter .rrff-newsletter-trust, #c84-newsletter .rrff-newsletter-trust span { color: #4a5568 !important; }
+#c84-newsletter .rrff-newsletter-trust svg { color: #8a6a24 !important; }
+#c84-newsletter .rrff-newsletter-note { color: #4a5568 !important; }

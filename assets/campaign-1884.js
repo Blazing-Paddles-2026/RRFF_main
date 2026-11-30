@@ -202,6 +202,14 @@
       var t = txt(s).slice(0, 80);
       if (s === hero || /^Why 1884/i.test(t) || /^How It Works/i.test(t) || /^Legacy Circle/i.test(t)) hide(s);
     }
+    // Flyer skin for the sections that stay below the campaign
+    for (var q = 0; q < secs.length; q++) {
+      var sq = secs[q];
+      if (!sq.id && /^Why It Matters/i.test(txt(sq).slice(0, 40))) sq.id = 'c84-quote';
+      if (!sq.id && sq.hasAttribute('data-rrff-newsletter-replaced')) sq.id = 'c84-newsletter';
+    }
+    var feat = main.querySelector('[data-rrff-fund-featured]');
+    if (feat && !feat.id) feat.id = 'c84-feature';
     if (!main.querySelector('[data-c84="fund"]')) {
       var c = buildFundCampaign();
       main.insertBefore(c, hero);
