@@ -139,6 +139,66 @@
   section.band { padding: 36px 0; }
   .board-intro { margin-bottom: 28px; }
 }
+
+/* ---- Photos + clickable profiles ---- */
+.member-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; cursor: pointer; }
+.member-card::before { display: none; }
+.member-open { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; background: transparent; border: 0; cursor: pointer; border-radius: inherit; }
+.member-open:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.member-affil a { position: relative; z-index: 3; }
+.member-photo { aspect-ratio: 4 / 5; overflow: hidden; background: var(--bg-elev); position: relative; }
+.member-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; transition: transform .45s ease; }
+.member-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 62%, hsla(0,0%,0%,0.45) 100%); pointer-events: none; }
+.member-card:hover .member-photo img { transform: scale(1.04); }
+.member-body { padding: 20px 22px 22px; position: relative; flex: 1; display: flex; flex-direction: column; }
+.member-body::before { content: ''; position: absolute; left: 0; top: 20px; bottom: 22px; width: 3px; border-radius: 999px;
+  background: linear-gradient(180deg, hsl(43, 75%, 55%), hsla(43, 75%, 55%, 0.2)); }
+.officer-card .member-body::before { background: linear-gradient(180deg, hsl(43, 85%, 60%), hsl(43, 80%, 50%)); }
+.member-body .officer-badge { align-self: flex-start; }
+.member-more { margin-top: auto; padding-top: 14px; font-size: 13px; font-weight: 700; color: var(--gold); letter-spacing: .4px; }
+.member-card:hover .member-more { color: hsl(43, 85%, 66%); }
+
+/* Executive Director: full-width, photo beside text */
+.president-card { flex-direction: row; text-align: left; padding: 0; }
+.president-card .member-photo { flex: 0 0 280px; aspect-ratio: 4 / 5; }
+.president-card .member-body { justify-content: center; padding: 32px 36px; }
+.president-card .member-body::before { display: none; }
+.president-card .president-eyebrow { align-self: flex-start; }
+@media (max-width: 620px) {
+  .president-card { flex-direction: column; }
+  .president-card .member-photo { flex-basis: auto; }
+  .president-card .member-body { padding: 22px; }
+}
+
+/* Bio dialog */
+.bio-dialog { width: min(920px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 0; border: 1px solid hsla(43,75%,55%,0.4);
+  border-radius: 16px; background: var(--card); color: var(--text); box-shadow: 0 40px 100px -30px #000; overflow: auto; }
+.bio-dialog::backdrop { background: hsla(0,0%,0%,0.72); backdrop-filter: blur(3px); }
+.bio-dialog[open] { animation: bioIn .22s ease; }
+@keyframes bioIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.bio-close { position: absolute; top: 10px; right: 12px; z-index: 2; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border);
+  background: hsla(0,0%,4%,0.75); color: #fff; font-size: 24px; line-height: 1; cursor: pointer; }
+.bio-close:hover { border-color: var(--gold); color: var(--gold); }
+.bio-grid { display: grid; grid-template-columns: 320px 1fr; }
+.bio-photo { align-self: start; position: sticky; top: 0; }
+.bio-photo img { width: 100%; height: auto; object-fit: cover; object-position: center top; display: block; aspect-ratio: 4 / 5; }
+.bio-text { padding: 36px 40px 40px; }
+.bio-badge { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase; color: hsl(0,0%,9%);
+  background: linear-gradient(135deg, hsl(43, 90%, 66%), hsl(43, 80%, 52%)); padding: 5px 14px; border-radius: 999px; margin: 0 0 14px; }
+.bio-name { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(26px, 3vw, 34px); margin: 0 0 6px; line-height: 1.15; }
+.bio-role { font-size: 12.5px; font-weight: 700; color: var(--gold); letter-spacing: .7px; text-transform: uppercase; margin: 0 0 6px; }
+.bio-affil { color: var(--text-muted); margin: 0; font-size: 15px; }
+.bio-body { margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--border-soft); }
+.bio-body p { color: var(--text-muted); font-size: 15.5px; line-height: 1.7; margin: 0 0 14px; }
+.bio-body p:last-child { margin-bottom: 0; }
+.bio-body p.bio-lead { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 19px; line-height: 1.5; color: var(--text); }
+.bio-body a { color: var(--gold); }
+@media (max-width: 720px) {
+  .bio-grid { grid-template-columns: 1fr; }
+  .bio-photo { position: static; }
+  .bio-photo img { aspect-ratio: 1 / 1; max-height: 340px; }
+  .bio-text { padding: 24px 22px 28px; }
+}
 </style>
 </head>
 <body>
@@ -179,43 +239,82 @@
 
     <div class="board-grid">
 
-      <article class="member-card officer-card">
-        <span class="officer-badge">President</span>
-        <h3 class="member-name">Jeff Paull</h3>
-        <p class="member-role">Regional Vice President</p>
-        <p class="member-affil">Primerica</p>
+      <article class="member-card officer-card" data-member="paull">
+        <button type="button" class="member-open" aria-haspopup="dialog" aria-controls="bio-dialog" aria-label="Open profile for Jeff Paull"></button>
+        <div class="member-photo"><img src="/images/board/web/jeff-paull.jpg" alt="Portrait of Jeff Paull" loading="lazy" width="800" height="1000" /></div>
+        <div class="member-body">
+          <span class="officer-badge">President</span>
+          <h3 class="member-name">Jeff Paull</h3>
+          <p class="member-role">Regional Vice President</p>
+          <p class="member-affil">Primerica</p>
+          <span class="member-more">Read bio <span aria-hidden="true">&rarr;</span></span>
+        </div>
+        <template class="member-bio"><p class="bio-lead">Jeff Paull embodies the values of stewardship, service, and family-centered leadership central to the Round Rock Fire Foundation.</p><p>Jeff Paull serves on the Round Rock Fire Foundation Board with a background rooted in entrepreneurship, mentorship, and service. From an early age, Jeff was drawn to entrepreneurship for the freedom and opportunity it could create for his family. Along the way, he was shaped by exceptional mentors who helped him align business success with a deep commitment to serving people.</p><p>In 2006, Jeff founded his financial services practice with Primerica, partnering with families and organizations to help them become debt-free, properly protected, and financially independent. His work is grounded in trust, long-term relationships, and a belief that financial clarity strengthens every aspect of family life.</p><p>Jeff and his wife, Alyse, are intentional about investing where they live, worship, and serve. They are active members of Antioch Georgetown and are raising their three children, June, Hazel, and Amos, with a shared commitment to faith, community, and generosity. Jeff also brings board-level experience from his service with For Just 1, a Georgetown-based nonprofit focused on impacting people in the nation of Kenya, while Alyse serves on the board of Agape Women’s Clinic in Round Rock, supporting women facing unplanned pregnancies.</p><p>Jeff’s connection to the Round Rock Fire Foundation spans several years. For the past four years, he has served as a trusted guest speaker at the RRFF Spouse Conference, building strong relationships with firefighter families, many of whom are close friends and valued clients. He is excited to step into a deeper partnership with the Foundation and contribute to its mission of supporting and strengthening Round Rock firefighter families.</p></template>
       </article>
 
-      <article class="member-card officer-card">
-        <span class="officer-badge">Treasurer</span>
-        <h3 class="member-name">Hunter Leatherman</h3>
-        <p class="member-role">Vice President</p>
-        <p class="member-affil">First State Bank</p>
+      <article class="member-card officer-card" data-member="leatherman">
+        <button type="button" class="member-open" aria-haspopup="dialog" aria-controls="bio-dialog" aria-label="Open profile for Hunter Leatherman"></button>
+        <div class="member-photo"><img src="/images/board/web/hunter-leatherman.jpg" alt="Portrait of Hunter Leatherman" loading="lazy" width="800" height="1000" /></div>
+        <div class="member-body">
+          <span class="officer-badge">Treasurer</span>
+          <h3 class="member-name">Hunter Leatherman</h3>
+          <p class="member-role">Vice President</p>
+          <p class="member-affil">First State Bank</p>
+          <span class="member-more">Read bio <span aria-hidden="true">&rarr;</span></span>
+        </div>
+        <template class="member-bio"><p class="bio-lead">His commitment to Round Rock is rooted in a lifetime of local ties, service-minded leadership, and a deep respect for community responsibility.</p><p>Hunter Leatherman’s deep ties to Round Rock make supporting this community a personal calling. Raised by two prominent local bankers, Hunter has witnessed firsthand the spirit of unity that defines Round Rock. As a Vice President in business and community banking, he is proud to serve the community he’s called home his entire life.</p><p>Hunter’s connection to the Round Rock Fire Foundation is personal. In 2024, while in Leadership Round Rock with Wylie Brownell, he learned the story behind the Foundation’s creation—and the fact that he went to school with Bailey, Wylie and Diedra’s daughter, made it even more meaningful. Hunter’s lifelong respect for those who serve others made joining RRFF feel like a natural fit.</p><p>Outside of work, Hunter values family and the outdoors. He and his wife, Paige, are raising their two children, Palmer and Easton, in Williamson County. When not at the bank or with his family, he enjoys duck hunting, training retrievers, and revisiting his past as a scratch golfer (he’ll get back there eventually). Hunter lives by the mantra: “Nobody cares. Work harder,” balanced by Theodore Roosevelt’s words: “Believe you can and you’re halfway there.”</p><p>Hunter’s favorite part of Round Rock? “Round Rock always shows up. No questions asked.” From loading buses during the 2011 Bastrop fires to supporting local businesses during the pandemic, Hunter has witnessed the community’s unwavering support. On the RRFF board, he’s dedicated to ensuring the Foundation has the strength and resources to support firefighters and their families. The 1884 Fund, in particular, resonates with him for its immediate impact on families in crisis—honoring sacrifices, easing burdens, and standing strong for the families who stand behind our firefighters.</p></template>
       </article>
 
-      <article class="member-card officer-card">
-        <span class="officer-badge">Secretary</span>
-        <h3 class="member-name">John Patterson</h3>
-        <p class="member-role">Chaplain</p>
-        <p class="member-affil">Round Rock Fire Department · Writes <a href="https://chap.roundrockfirefoundation.org/firechaplain">Chap's Corner</a></p>
+      <article class="member-card officer-card" data-member="patterson">
+        <button type="button" class="member-open" aria-haspopup="dialog" aria-controls="bio-dialog" aria-label="Open profile for John Patterson"></button>
+        <div class="member-photo"><img src="/images/board/web/john-patterson.jpg" alt="Portrait of John Patterson" loading="lazy" width="800" height="1000" /></div>
+        <div class="member-body">
+          <span class="officer-badge">Secretary</span>
+          <h3 class="member-name">John Patterson</h3>
+          <p class="member-role">Chaplain</p>
+          <p class="member-affil">Round Rock Fire Department · Writes <a href="https://chap.roundrockfirefoundation.org/firechaplain">Chap's Corner</a></p>
+          <span class="member-more">Read bio <span aria-hidden="true">&rarr;</span></span>
+        </div>
+        <template class="member-bio"><p class="bio-lead">His role at the Round Rock Fire Department reflects the care, trust, and humanity at the center of the organization.</p><p>John Patterson has served the Round Rock Fire Department as Fire Chaplain since 2019, offering consistent spiritual leadership, care, and support to firefighters and their families. He also serves as Community Life Pastor at Cityview Bible Church in Round Rock, a role he assumed in 2024. Previously, John served as Executive Pastor at First Baptist Church in Elgin and as Family Life Pastor at Grace Covenant Church in Austin.</p><p>John’s journey into ministry is grounded in both service and discipline. He began his career in the United States Navy as an Aviation Fire Control Technician Third Class, an experience that shaped his understanding of teamwork, responsibility, and calm leadership under pressure. He later worked as a Failure Analysis Engineer with L3 Communications and Intel Corporation. In 2004, John accepted a calling to vocational ministry, bringing together analytical rigor and pastoral wisdom in a way that uniquely equips him for chaplaincy.</p><p>John and his wife, Dawn, have been married since 2006 and together have raised four adult children. They are now enjoying life as grandparents. In 2012, John and Dawn adopted their son, Joseph, from Uganda and spent a decade serving together in international church and family preservation ministry. Their shared life of service also includes extensive work in marriage ministry, walking alongside couples through seasons of strain, restoration, and renewal.</p><p>John’s connection to the fire service is deeply personal. His son serves as a firefighter with the McKinney Fire Department, and John maintains close relationships with many members of the Round Rock Fire Department. He is passionate about ensuring that firefighters are supported as whole people, spiritually, emotionally, relationally, and physically, throughout their careers. John believes deeply that with faith-centered care and intentional support, firefighters can finish their careers stronger, healthier, and more connected than when they began.</p><p>John is honored to serve on the Board of the Round Rock Fire Foundation and is dedicated to strengthening and expanding the Foundation’s wellness initiatives. His vision includes thoughtful programs, mentoring, ministry partnerships, and the responsible use of technology to ensure firefighters and their families are supported with compassion, consistency, and respect.</p></template>
       </article>
 
-      <article class="member-card">
-        <h3 class="member-name">Wylie Brownell</h3>
-        <p class="member-role">Assistant Fire Chief</p>
-        <p class="member-affil">Round Rock Fire Department</p>
+      <article class="member-card" data-member="wylie">
+        <button type="button" class="member-open" aria-haspopup="dialog" aria-controls="bio-dialog" aria-label="Open profile for Wylie Brownell"></button>
+        <div class="member-photo"><img src="/images/board/web/wylie-brownell.jpg" alt="Portrait of Wylie Brownell" loading="lazy" width="800" height="1000" /></div>
+        <div class="member-body">
+          
+          <h3 class="member-name">Wylie Brownell</h3>
+          <p class="member-role">Assistant Fire Chief</p>
+          <p class="member-affil">Round Rock Fire Department</p>
+          <span class="member-more">Read bio <span aria-hidden="true">&rarr;</span></span>
+        </div>
+        <template class="member-bio"><p class="bio-lead">His leadership is shaped by deep commitment to the fire service, family, and the community that stands alongside them.</p><p>Wylie Brownell has served with the Round Rock Fire Department since 2005 and currently holds the role of Assistant Chief. A lifelong member of the Round Rock community, Wylie has always valued the brotherhood of the fire service—but it wasn’t until his own family walked through profound loss that he experienced just how far that brotherhood would go.</p><p>After firefighters stepped in to support his family during his daughter Bailey’s illness and again after her passing, Wylie felt a calling to help create the Round Rock Fire Foundation. His personal experience now fuels the Foundation’s mission: to ensure every firefighter and fire family receives that same level of compassion, support, and care when they need it most.</p><p><a href="https://chap.roundrockfirefoundation.org/wylie">Read the full story that inspired the Foundation</a>.</p></template>
       </article>
 
-      <article class="member-card">
-        <h3 class="member-name">Will Peckham, CIC | CRM</h3>
-        <p class="member-role">Watkins Insurance</p>
-        <p class="member-affil">Community Leader &amp; Dedicated Advocate</p>
+      <article class="member-card" data-member="peckham">
+        <button type="button" class="member-open" aria-haspopup="dialog" aria-controls="bio-dialog" aria-label="Open profile for Will Peckham"></button>
+        <div class="member-photo"><img src="/images/board/web/will-peckham.jpg" alt="Portrait of Will Peckham" loading="lazy" width="800" height="1000" /></div>
+        <div class="member-body">
+          
+          <h3 class="member-name">Will Peckham, CIC | CRM</h3>
+          <p class="member-role">Watkins Insurance</p>
+          <p class="member-affil">Community Leader &amp; Dedicated Advocate</p>
+          <span class="member-more">Read bio <span aria-hidden="true">&rarr;</span></span>
+        </div>
+        <template class="member-bio"><p class="bio-lead">His commitment to Round Rock reflects a lifetime of civic involvement, local leadership, and service to the community he calls home.</p><p>Will Peckham is a proud product of the Round Rock ISD, having graduated from Westwood High School in 1989. He went on to earn a Bachelor of Science in Agriculture Education from Texas A&M University before returning to Round Rock to settle down. Will and his wife, Nikki, expanded their family over the years, and together they’ve become deeply involved in the local community.</p><p>From 2014 to 2020, Will served as the elected representative for Round Rock City Council Place 4, also fulfilling the role of Mayor Pro-Tem. He is a graduate of Leadership Round Rock and the Ascend Leadership Program, having received notable recognitions such as the 2011 Round Rock Chamber Member of the Year and the 2015 “Big Boy Hester” Small Business of the Year Award. In 2022, Will was honored with the “Whitlow Good Neighbor” award by Capital IDEA.</p><p>Will has served as past president of the Round Rock Rotary Club and the Williamson A&M Club, and currently holds board positions on the Round Rock Chamber of Commerce, Round Rock Rotary Club, YMCA of Greater Williamson County, and the Williamson County A&M Foundation. His extensive leadership experience includes serving on the City of Round Rock Ethics Review Commission, the Economic Development & Transportation Corporation Board of Directors, the Planning and Zoning Commission, and the 2013 Williamson County Bond Advisory Committee.</p><p>Mr. Peckham’s dedication to the community and leadership experience make him an invaluable asset to the Round Rock Fire Foundation.</p></template>
       </article>
 
-      <article class="member-card president-card">
-        <span class="president-eyebrow">Executive Director</span>
-        <h3 class="member-name">Diedra Brownell</h3>
-        <p class="member-affil">Round Rock Fire Foundation</p>
+      <article class="member-card president-card" data-member="diedra">
+        <button type="button" class="member-open" aria-haspopup="dialog" aria-controls="bio-dialog" aria-label="Open profile for Diedra Brownell"></button>
+        <div class="member-photo"><img src="/images/board/web/diedra-brownell.jpg" alt="Portrait of Diedra Brownell" loading="lazy" width="800" height="1000" /></div>
+        <div class="member-body">
+          <span class="president-eyebrow">Executive Director</span>
+          <h3 class="member-name">Diedra Brownell</h3>
+          
+          <p class="member-affil">Round Rock Fire Foundation</p>
+          <span class="member-more">Read bio <span aria-hidden="true">&rarr;</span></span>
+        </div>
+        <template class="member-bio"><p class="bio-lead">“When we lost our daughter, Bailey, the love and support from our fire family and community showed us what true strength looks like. This foundation exists to ensure every fire family experiences that same strength and support.”</p><p>Diedra Brownell was a founding member of the kitchen-table conversations that became the Round Rock Fire Foundation. As Executive Director, she has helped shape the Foundation into a structured organization dedicated to supporting firefighters and their families. She has worked alongside fellow board members to establish the framework necessary for long-term sustainability.</p><p>Under the Board’s leadership, the Foundation is actively building The 1884 Fund to provide emergency financial assistance to active-duty firefighters and their families.</p><p>Diedra’s work reflects her conviction that firefighter readiness and family stability are interconnected. Drawing from years within a fire service household and her Master’s degree in Clinical Mental Health Counseling, she brings a trauma-informed, family-systems perspective to the Foundation’s commitment to holistic family wellness.</p><p>She and her husband, Wylie Brownell, Assistant Fire Chief, continue to advocate for fire service families. Their work honors the legacy of their daughter, Bailey.</p></template>
       </article>
 
     </div>
@@ -232,6 +331,51 @@
 </section>
 
 </main>
+
+
+<dialog id="bio-dialog" class="bio-dialog" aria-labelledby="bio-name">
+  <button type="button" class="bio-close" aria-label="Close">&times;</button>
+  <div class="bio-grid">
+    <div class="bio-photo"><img id="bio-img" src="" alt="" /></div>
+    <div class="bio-text">
+      <p class="bio-badge" id="bio-badge"></p>
+      <h2 class="bio-name" id="bio-name"></h2>
+      <p class="bio-role" id="bio-role"></p>
+      <p class="bio-affil" id="bio-affil"></p>
+      <div class="bio-body" id="bio-body"></div>
+    </div>
+  </div>
+</dialog>
+<script>
+(function () {
+  var dlg = document.getElementById('bio-dialog');
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  function q(card, sel) { var el = card.querySelector(sel); return el ? el.innerHTML : ''; }
+  function open(card) {
+    var img = card.querySelector('.member-photo img');
+    document.getElementById('bio-img').src = img.src;
+    document.getElementById('bio-img').alt = img.alt;
+    var badge = card.querySelector('.officer-badge, .president-eyebrow');
+    var b = document.getElementById('bio-badge'); b.textContent = badge ? badge.textContent : ''; b.hidden = !badge;
+    document.getElementById('bio-name').innerHTML = q(card, '.member-name');
+    var r = document.getElementById('bio-role'); r.innerHTML = q(card, '.member-role'); r.hidden = !r.innerHTML;
+    document.getElementById('bio-affil').innerHTML = q(card, '.member-affil');
+    var t = card.querySelector('template.member-bio');
+    var body = document.getElementById('bio-body'); body.innerHTML = t ? t.innerHTML : ''; body.hidden = !body.innerHTML.trim();
+    dlg.showModal(); dlg.scrollTop = 0;
+    history.replaceState(null, '', '#' + card.getAttribute('data-member'));
+  }
+  function close() { dlg.close(); }
+  dlg.addEventListener('close', function () { history.replaceState(null, '', location.pathname); });
+  document.querySelectorAll('.member-card').forEach(function (card) {
+    card.querySelector('.member-open').addEventListener('click', function () { open(card); });
+  });
+  dlg.querySelector('.bio-close').addEventListener('click', close);
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
+  var h = location.hash.slice(1);
+  if (h) { var c = document.querySelector('.member-card[data-member="' + h + '"]'); if (c) open(c); }
+})();
+</script>
 
 <footer class="site-footer">
   © Round Rock Fire Foundation · <a href="/">Home</a> · <a href="mailto:info@roundrockfirefoundation.org">info@roundrockfirefoundation.org</a> · (512) 967-1007
