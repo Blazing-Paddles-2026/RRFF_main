@@ -235,3 +235,81 @@
 #c84-newsletter .rrff-newsletter-trust, #c84-newsletter .rrff-newsletter-trust span { color: #4a5568 !important; }
 #c84-newsletter .rrff-newsletter-trust svg { color: #8a6a24 !important; }
 #c84-newsletter .rrff-newsletter-note { color: #4a5568 !important; }
+
+/* November 30, 2026: approved black, ivory and antique-gold treatment.
+   Scope the palette to the Fund page; the homepage callout keeps its skin. */
+.c84[data-c84="fund"] {
+  --c84-cream: #f7f3eb;
+  --c84-cream2: #eee8dc;
+  --c84-navy: #0a0a09;
+  --c84-navy2: #292927;
+  --c84-ink: #1b1b19;
+  --c84-muted: #50504b;
+  --c84-gold: #9d8346;
+  --c84-gold-lt: #cfbb88;
+  --c84-line: rgba(157, 131, 70, .55);
+}
+.c84[data-c84="fund"] .c84-logo-h img { filter: brightness(0); }
+.c84[data-c84="fund"] .c84-hero-photo { background: #161615; }
+.c84[data-c84="fund"] .c84-hero-photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('/images/1884-helmet.jpg') center 40% / cover no-repeat;
+  filter: grayscale(1) sepia(.18);
+}
+.c84[data-c84="fund"] .c84-hero-photo::after {
+  background: linear-gradient(90deg, rgba(0,0,0,.22), transparent 45%, var(--c84-cream) 100%);
+}
+.c84[data-c84="fund"] .c84-navy,
+.c84[data-c84="fund"] .c84-goldband {
+  background: linear-gradient(135deg, #30302d 0%, #141413 48%, #000 100%);
+  color: var(--c84-cream);
+  border-top: 1px solid var(--c84-gold);
+  border-bottom: 1px solid var(--c84-gold);
+}
+.c84[data-c84="fund"] .c84-gold-h,
+.c84[data-c84="fund"] .c84-gold-p { color: var(--c84-cream); }
+.c84[data-c84="fund"] .c84-cd-note { color: var(--c84-gold-lt); }
+.c84[data-c84="fund"] .c84-goldtxt {
+  background-image: linear-gradient(180deg, #b39a5e, #9d8346 55%, #78612c);
+}
+.c84[data-c84="fund"] .c84-btn-primary,
+.c84[data-c84="fund"] .c84-step-navy {
+  background: linear-gradient(150deg, #2b2b28, #000);
+}
+.c84[data-c84="fund"] .c84-btn-primary:hover {
+  background: linear-gradient(150deg, #3b3b36, #10100f);
+}
+.c84[data-c84="fund"] .c84-btn:focus-visible {
+  outline: 3px solid var(--c84-gold);
+  outline-offset: 4px;
+}
+#c84-quote {
+  background: linear-gradient(135deg, #30302d, #141413 48%, #000) !important;
+  border-top-color: #9d8346 !important;
+}
+#c84-quote .rounded-xl { border-color: #9d8346 !important; }
+#c84-feature { background: #f7f3eb; border-top-color: #9d8346; }
+#c84-feature > div { border-color: #9d8346 !important; }
+#c84-feature span.text-gold,
+#c84-feature p,
+#c84-feature .flex span,
+#c84-feature a:hover { color: #0a0a09 !important; }
+#c84-newsletter { background: #eee8dc !important; }
+#c84-newsletter .rrff-newsletter-eyebrow,
+#c84-newsletter .rrff-newsletter-title,
+#c84-newsletter .rrff-newsletter-field label,
+#c84-newsletter .rrff-newsletter-lede,
+#c84-newsletter .rrff-newsletter-field input { color: #1b1b19 !important; }
+#c84-newsletter .rrff-newsletter-submit {
+  background: linear-gradient(150deg, #2b2b28, #000) !important;
+  border-color: #9d8346 !important;
+  box-shadow: inset 0 0 0 3px #0a0a09, inset 0 0 0 4px rgba(207,187,136,.6) !important;
+}
+@media (max-width: 900px) {
+  .c84[data-c84="fund"] .c84-hero-photo::before { background-position: center 78%; }
+  .c84[data-c84="fund"] .c84-hero-photo::after {
+    background: linear-gradient(180deg, rgba(0,0,0,.18), transparent 45%, var(--c84-cream) 100%);
+  }
+}
