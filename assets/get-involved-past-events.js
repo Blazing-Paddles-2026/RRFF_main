@@ -1,7 +1,26 @@
-/** Move completed events below the Get Involved upcoming list. */
+/** Order Get Involved help cards and move completed events below upcoming events. */
 (function () {
   'use strict';
+  function reorderHelpCards() {
+    if (!/^#\/get-involved\/?$/.test(window.location.hash)) return;
+    var volunteerLink = document.querySelector('main a[href="/volunteer"]');
+    var volunteer = volunteerLink && volunteerLink.closest('.reveal-on-scroll');
+    var grid = volunteer && volunteer.parentElement;
+    if (!grid) return;
+    var sponsor = null;
+    for (var i = 0; i < grid.children.length; i++) {
+      var title = grid.children[i].querySelector('h3');
+      if (title && title.textContent.trim() === 'Sponsor an Event') sponsor = grid.children[i];
+    }
+    if (!sponsor) return;
+    if (grid.firstElementChild !== volunteer) grid.insertBefore(volunteer, grid.firstElementChild);
+    if (grid.lastElementChild !== sponsor) grid.appendChild(sponsor);
+    for (var j = 0; j < grid.children.length; j++) {
+      grid.children[j].style.transitionDelay = (j * 100) + 'ms';
+    }
+  }
   function patch() {
+    reorderHelpCards();
     var headings = document.querySelectorAll('h2');
     var heading = null;
     for (var i = 0; i < headings.length; i++) {
