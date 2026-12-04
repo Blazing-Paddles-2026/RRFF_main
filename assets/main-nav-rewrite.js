@@ -89,7 +89,7 @@
     // The brand is a column flex; we want to convert it into a row layout
     // with an icon on the left. Insert an <img> as the first child.
     const img = document.createElement('img');
-    img.src = '/images/rrff-icon-transparent.png';
+    img.src = '/images/rrff-header-emblem-transparent.png';
     img.alt = '';
     img.setAttribute('aria-hidden', 'true');
     img.style.cssText = 'width:40px;height:40px;object-fit:contain;flex-shrink:0;';
