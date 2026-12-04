@@ -165,3 +165,16 @@ main > section:nth-of-type(5) a.bg-gold,
 main > section:nth-of-type(5) a[class*="bg-[hsl(43"] {
   color: hsl(0, 0%, 6%) !important;
 }
+
+/* Foundation emblem in the opening section. */
+main > section.min-h-screen .reveal:has(> .relative > img[src="/images/rrff-emblem-20261204.jpg"]) {
+  width: 100%;
+  max-width: 420px;
+}
+main > section.min-h-screen .relative:has(> img[src="/images/rrff-emblem-20261204.jpg"]) > .absolute {
+  position: static;
+  margin-top: 1.25rem;
+  text-align: center;
+}
+
+main > section.min-h-screen .rrff-hero-emblem-column { display: flex; align-items: center; justify-content: center; }
