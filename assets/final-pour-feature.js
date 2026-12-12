@@ -9,7 +9,7 @@
     if (!nextEvent) return;
     const entry = document.createElement('div');
     entry.setAttribute('data-final-pour-event', 'true');
-    entry.innerHTML = '<article class="rrff-final-pour-event" aria-labelledby="home-final-pour-title"><img src="/images/the-final-pour-logo.webp" width="1280" height="1280" loading="lazy" alt="The Final Pour Bourbon Championship" /><div><p class="rrff-fp-eyebrow">Upcoming fundraiser · March 12, 2027</p><h3 id="home-final-pour-title">The Final Pour</h3><p>A private evening of blind bourbon tasting and hors d\'oeuvres at The Rabb House in Round Rock. Guests vote as eight bourbons advance through a championship bracket.</p><div class="rrff-fp-links"><a class="rrff-fp-primary" href="/the-final-pour/">View event</a><a href="/the-final-pour/#interest">I\'m interested</a></div></div></article>';
+    entry.innerHTML = '<article class="rrff-final-pour-event" aria-labelledby="home-final-pour-title"><img src="/images/the-final-pour-logo.webp" width="1280" height="1280" loading="lazy" alt="The Final Pour Bourbon Championship" /><div><p class="rrff-fp-eyebrow">Upcoming fundraiser · March 12, 2027</p><h3 id="home-final-pour-title">The Final Pour</h3><p>A private evening of blind bourbon tasting and hors d\'oeuvres at The Rabb House in Round Rock. Guests vote as eight bourbons advance through a championship bracket.</p><p>Ticket and sponsorship details will be announced separately.</p></div></article>';
     nextEvent.before(entry);
   }
   function init() {
