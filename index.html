@@ -40,6 +40,43 @@
 
     <!-- Canonical -->
     <link rel="canonical" href="https://www.roundrockfirefoundation.org" />
+    <script>
+      // Old hash links and React navigation must open the standalone page.
+      (() => {
+        const target = '/sponsor/';
+        function redirect() {
+          if (/^#\/sponsor\/?(?:[?#]|$)/i.test(location.hash))
+            location.replace(target + location.hash.replace(/^#\/sponsor\/?/i, ''));
+        }
+        redirect();
+        addEventListener('hashchange', redirect);
+        function sponsorLink(a) {
+          return a && a.origin === location.origin &&
+            (/^\/sponsor\/?$/i.test(a.pathname) || /^#\/sponsor\/?$/i.test(a.hash) ||
+             /^(sponsor( an event)?|learn about sponsorship)$/i.test(a.textContent.trim()));
+        }
+        function fix(a) {
+          if (sponsorLink(a) && a.getAttribute('href') !== target) a.href = target;
+        }
+        new MutationObserver(records => {
+          for (const r of records) {
+            if (r.type === 'attributes') fix(r.target);
+            for (const el of r.addedNodes) {
+              if (el.nodeType !== 1) continue;
+              if (el.matches('a[href]')) fix(el);
+              el.querySelectorAll('a[href]').forEach(fix);
+            }
+          }
+        }).observe(document.documentElement, {childList:true, subtree:true, attributes:true, attributeFilter:['href']});
+        document.addEventListener('click', e => {
+          const a = e.target.closest('a[href]');
+          if (sponsorLink(a)) {
+            fix(a);
+            e.stopPropagation(); // Leave normal browser navigation intact.
+          }
+        }, true);
+      })();
+    </script>
     <script type="module" crossorigin src="./assets/index-v2wRnCXj.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-CVh8ElnR.css">
     <link rel="stylesheet" href="./assets/menu-fix.css">
