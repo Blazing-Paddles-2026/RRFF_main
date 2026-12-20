@@ -17,7 +17,10 @@
     programs: {
       label: 'Our Programs',
       items: [
-        { label: 'The 1884 Fund',  href: '/#/the-1884-fund' },
+        { label: 'Family Support', href: '/sponsor/programs/family-support/' },
+        { label: 'The 1884 Fund – Crisis Relief', href: '/#/the-1884-fund' },
+        { label: 'Mental Health Support', href: '/sponsor/programs/wellness-peer-support/' },
+        { label: 'Community-Centered Giving', href: '/sponsor/programs/community-outreach/' },
       ],
     },
     events: {
@@ -44,25 +47,26 @@
     return `
       <a href="${NAV_GROUPS.home.href}">${NAV_GROUPS.home.label}</a>
       <div class="rrff-dropdown">
-        <button type="button" aria-haspopup="true" aria-expanded="false">${NAV_GROUPS.whoWeAre.label}</button>
-        <div class="rrff-dropdown-menu" role="menu">
-          ${NAV_GROUPS.whoWeAre.items.map(i => `<a href="${i.href}" role="menuitem">${i.label}</a>`).join('')}
+        <button type="button" aria-expanded="false">${NAV_GROUPS.whoWeAre.label}</button>
+        <div class="rrff-dropdown-menu">
+          ${NAV_GROUPS.whoWeAre.items.map(i => `<a href="${i.href}">${i.label}</a>`).join('')}
         </div>
       </div>
       <div class="rrff-dropdown">
-        <button type="button" aria-haspopup="true" aria-expanded="false">${NAV_GROUPS.programs.label}</button>
-        <div class="rrff-dropdown-menu" role="menu">
-          ${NAV_GROUPS.programs.items.map(i => `<a href="${i.href}" role="menuitem">${i.label}</a>`).join('')}
+        <button type="button" aria-expanded="false">${NAV_GROUPS.programs.label}</button>
+        <div class="rrff-dropdown-menu">
+          ${NAV_GROUPS.programs.items.map(i => `<a href="${i.href}">${i.label}</a>`).join('')}
         </div>
       </div>
       <div class="rrff-dropdown">
-        <button type="button" aria-haspopup="true" aria-expanded="false">${NAV_GROUPS.events.label}</button>
-        <div class="rrff-dropdown-menu" role="menu">
-          ${NAV_GROUPS.events.items.map(i => i.heading ? `<div role="presentation" style="display:block;margin:8px 0 4px;padding:10px 14px 4px;border-top:1px solid rgba(255,255,255,.12);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#9D8346;">${i.label}</div>` : `<a href="${i.href}" role="menuitem"${/^https?:/.test(i.href) ? ' target="_blank" rel="noopener noreferrer"' : ''}>${i.label}</a>${registrationNote(i)}`).join('')}
+        <button type="button" aria-expanded="false">${NAV_GROUPS.events.label}</button>
+        <div class="rrff-dropdown-menu">
+          ${NAV_GROUPS.events.items.map(i => i.heading ? `<div role="presentation" style="display:block;margin:8px 0 4px;padding:10px 14px 4px;border-top:1px solid rgba(255,255,255,.12);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#d3b779;">${i.label}</div>` : `<a href="${i.href}"${/^https?:/.test(i.href) ? ' target="_blank" rel="noopener noreferrer"' : ''}>${i.label}</a>${registrationNote(i)}`).join('')}
         </div>
       </div>
       <a href="${NAV_GROUPS.pressRoom.href}">${NAV_GROUPS.pressRoom.label}</a>
       <a href="${NAV_GROUPS.getInvolved.href}">${NAV_GROUPS.getInvolved.label}</a>
+      <a href="https://chap.roundrockfirefoundation.org/firechaplain">Chap's Corner</a>
       <a class="rrff-donate" href="${DONATE_HREF}" target="_blank" rel="noopener noreferrer">Donate</a>
     `;
   }
@@ -78,6 +82,7 @@
       ${NAV_GROUPS.events.items.map(i => i.heading ? `<div class="group-label" style="margin-top:8px;border-top:1px solid rgba(255,255,255,.12);padding-top:10px;">${i.label}</div>` : `<a class="sub" href="${i.href}"${/^https?:/.test(i.href) ? ' target="_blank" rel="noopener noreferrer"' : ''}>${i.label}</a>${registrationNote(i, true)}`).join('')}
       <a href="${NAV_GROUPS.pressRoom.href}">${NAV_GROUPS.pressRoom.label}</a>
       <a href="${NAV_GROUPS.getInvolved.href}">${NAV_GROUPS.getInvolved.label}</a>
+      <a href="https://chap.roundrockfirefoundation.org/firechaplain">Chap's Corner</a>
       <a class="rrff-donate" href="${DONATE_HREF}" target="_blank" rel="noopener noreferrer">Donate</a>
     `;
   }
@@ -106,27 +111,6 @@
       cluster.appendChild(m);
       cluster.appendChild(burger);
     }
-    // Tap-to-toggle for touch devices on dropdowns
-    document.querySelectorAll('.rrff-dropdown > button').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        const dd = btn.parentElement;
-        const isOpen = dd.classList.toggle('is-open');
-        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        document.querySelectorAll('.rrff-dropdown.is-open').forEach(other => {
-          if (other !== dd) {
-            other.classList.remove('is-open');
-            other.querySelector('button')?.setAttribute('aria-expanded', 'false');
-          }
-        });
-        e.stopPropagation();
-      });
-    });
-    document.addEventListener('click', () => {
-      document.querySelectorAll('.rrff-dropdown.is-open').forEach(d => {
-        d.classList.remove('is-open');
-        const b = d.querySelector('button'); if (b) b.setAttribute('aria-expanded', 'false');
-      });
-    });
   }
 
   if (document.readyState === 'loading') {

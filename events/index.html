@@ -20,7 +20,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/assets/page-shell.css?v=20261220-ctxcf-fiscal" />
+<link rel="stylesheet" href="/assets/page-shell.css?v=20261220-programs-archive" />
+<link rel="stylesheet" href="/assets/conference-notice.css?v=20261220-conference-notice" />
 <style>
 .events-list {
   display: grid;
@@ -295,7 +296,11 @@
   margin: 0 auto 24px;
   font-size: 15px;
 }
+.past-event-link { display: block; width: fit-content; margin-block: .45rem; }
+.past-event-card[id] { scroll-margin-top: 12rem; }
 </style>
+<link rel="stylesheet" href="/assets/foundation.css?v=20261220-programs-archive" />
+<script src="/assets/nav-disclosures.js?v=20261220-programs-archive" defer></script>
 </head>
 <body>
 
@@ -307,7 +312,7 @@
         <span class="rrff-brand-2">FIRE FOUNDATION</span>
       </a>
       <div class="rrff-nav-links"></div>
-      <button class="rrff-menu-btn" type="button" aria-label="Open menu" onclick="document.getElementById('rrff-mobile-menu').classList.toggle('is-open')">
+      <button class="rrff-menu-btn" type="button" aria-label="Open menu" aria-controls="rrff-mobile-menu" aria-expanded="false">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
       </button>
     </div>
@@ -352,7 +357,7 @@
       <!-- ============ 2027 Spouse Conference ============ -->
       <article class="event-card" id="spouse-conference-2027">
         <div class="event-image">
-          <img src="/images/nsc-2026-group.webp" alt="Firefighter couples at the 2026 National Spouse Conference; join us again in November 2027" width="2048" height="1536" loading="lazy" />
+          <img src="/images/nsc-2026-group.webp" alt="Group photo from the 2026 National Spouse Conference" width="2048" height="1536" loading="lazy" />
         </div>
         <div class="event-body">
           <span class="event-tag">Family Support</span>
@@ -368,8 +373,9 @@
             <li>November 5–7, 2027 · Round Rock, Texas</li>
             <li>Venue, lodging, and additional details coming soon</li>
           </ul>
-          <div class="event-actions">
-            <a class="btn btn-primary" href="https://spouseconference.roundrockfirefoundation.org/" target="_blank" rel="noopener noreferrer">Registration opens April 1</a>
+          <div class="event-actions rrff-conference-actions">
+            <button type="button" disabled>Registration opens April 1</button>
+            <a href="https://spouseconference.roundrockfirefoundation.org/" target="_blank" rel="noopener noreferrer">Conference details<span aria-hidden="true"> →</span></a>
           </div>
         </div>
       </article>
@@ -389,7 +395,7 @@
 
       <article class="past-event-card" id="spouse-conference-2026">
         <div class="past-event-image">
-          <img src="/images/spouse-conference-flyer-2026.jpg" alt="2026 National Spouse Conference flyer, November 6–8, 2026" loading="lazy" />
+          <img src="/images/nsc-2026-group.webp" alt="Participants at the 2026 National Spouse Conference" width="2048" height="1536" loading="lazy" />
           <span class="past-event-badge">Past Event</span>
         </div>
         <div class="past-event-body">
@@ -397,6 +403,8 @@
           <h3 class="past-event-title">2026 RRFF National Spouse Conference</h3>
           <p class="past-event-blurb">Firefighter couples gathered in Round Rock for hands-on training, meaningful conversations, and shared experiences focused on connection and resilience. Thank you to every fire family who joined us.</p>
           <a class="past-event-link" href="https://spouseconference.roundrockfirefoundation.org/" target="_blank" rel="noopener noreferrer">Conference website &amp; photo gallery →</a>
+          <a class="past-event-link" href="https://spouseconference.roundrockfirefoundation.org/#/schedule">2026 schedule →</a>
+          <a class="past-event-link" href="https://spouseconference.roundrockfirefoundation.org/#/speakers">2026 speakers →</a>
         </div>
       </article>
 
@@ -410,6 +418,7 @@
           <h3 class="past-event-title">Blazing Paddles Pickleball Tournament</h3>
           <p class="past-event-blurb">Held at Tejas Pickleball Club in Georgetown, TX, to support Round Rock Fire Foundation programs.</p>
           <a class="past-event-link" href="https://pickleball.roundrockfirefoundation.org/" target="_blank" rel="noopener noreferrer">View event page</a>
+          <a class="past-event-link" href="https://pickleball.roundrockfirefoundation.org/sponsor.html">2026 sponsors →</a>
         </div>
       </article>
 
@@ -456,7 +465,7 @@
   © Round Rock Fire Foundation · <a href="/">Home</a> · <a href="mailto:info@roundrockfirefoundation.org">info@roundrockfirefoundation.org</a> · (512) 967-1007
 </footer>
 
-<script src="/assets/page-nav.js?v=20261220-foundation-night-recap" defer></script>
+<script src="/assets/page-nav.js?v=20261220-programs-archive" defer></script>
 
 </body>
 </html>

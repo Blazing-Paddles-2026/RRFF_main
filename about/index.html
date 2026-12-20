@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/assets/page-shell.css?v=20261220-ctxcf-fiscal" />
+<link rel="stylesheet" href="/assets/page-shell.css?v=20261220-programs-archive" />
 <style>
 .about-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 56px; align-items: start; }
 @media (max-width: 880px) { .about-grid { grid-template-columns: 1fr; gap: 32px; } }
@@ -24,12 +24,18 @@
 .value-card { background: var(--card); border: 1px solid var(--border-soft); border-radius: 12px; padding: 22px; }
 .value-card h4 { font-family: 'Playfair Display', Georgia, serif; font-size: 18px; margin: 0 0 8px; color: var(--gold); }
 .value-card p { font-size: 14px; color: var(--text-muted); margin: 0; line-height: 1.55; }
-.what-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 22px; }
-@media (max-width: 880px) { .what-grid { grid-template-columns: 1fr; } }
+.what-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 22px; }
+@media (max-width: 700px) { .what-grid { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .values-grid { grid-template-columns: 1fr; } }
+.what-grid .info-card { border-top: 2px solid #9d8346; }
+.what-grid a { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+#programs { scroll-margin-top: 11rem; }
 .tagline { text-align: center; margin-top: 56px; }
 .tagline p { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(20px, 2.2vw, 26px); color: var(--gold); font-style: italic; margin: 0; }
 .tagline small { display: block; margin-top: 10px; color: var(--text-dim); font-size: 14px; letter-spacing: 0.5px; }
 </style>
+<link rel="stylesheet" href="/assets/foundation.css?v=20261220-programs-archive" />
+<script src="/assets/nav-disclosures.js?v=20261220-programs-archive" defer></script>
 </head>
 <body>
 
@@ -41,7 +47,7 @@
         <span class="rrff-brand-2">FIRE FOUNDATION</span>
       </a>
       <div class="rrff-nav-links"></div>
-      <button class="rrff-menu-btn" type="button" aria-label="Open menu" onclick="document.getElementById('rrff-mobile-menu').classList.toggle('is-open')">
+      <button class="rrff-menu-btn" type="button" aria-label="Open menu" aria-controls="rrff-mobile-menu" aria-expanded="false">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
       </button>
     </div>
@@ -100,23 +106,27 @@
   </div>
 </section>
 
-<section class="band">
+<section class="band" id="programs" aria-labelledby="program-areas">
   <div class="container">
     <p class="section-eyebrow">What We Do</p>
-    <h2 class="section-title">Three pillars of support.</h2>
+    <h2 class="section-title" id="program-areas">Our four program areas</h2>
     <div class="what-grid">
-      <div class="info-card">
-        <h3>Family Support</h3>
-        <p>Crisis relief, wellness programs, and peer connection for fire families when they need it most.</p>
-      </div>
-      <div class="info-card">
-        <h3>Health &amp; Resilience</h3>
-        <p>Mental health resources, family-focused wellness, and training that supports the whole firefighter.</p>
-      </div>
-      <div class="info-card">
-        <h3>Legacy &amp; Support</h3>
-        <p>Honoring the legacy of Round Rock firefighters and supporting families as they prepare for life after active service. Retirement support programs coming soon.</p>
-      </div>
+      <article class="info-card">
+        <h3><a href="/sponsor/programs/family-support/">Family Support</a></h3>
+        <p>The National Spouse Conference gives firefighters and their spouses or partners time to practice communication skills together.</p>
+      </article>
+      <article class="info-card">
+        <h3><a href="/#/the-1884-fund">The 1884 Fund – Crisis Relief</a></h3>
+        <p>The Foundation is establishing the fund to help Round Rock fire families cover emergency expenses, such as travel for medical care.</p>
+      </article>
+      <article class="info-card">
+        <h3><a href="/sponsor/programs/wellness-peer-support/">Mental Health Support</a></h3>
+        <p>The Foundation is developing mental health education and peer support resources for firefighters and their families.</p>
+      </article>
+      <article class="info-card">
+        <h3><a href="/sponsor/programs/community-outreach/">Community-Centered Giving</a></h3>
+        <p>Residents and local businesses can support fire families by volunteering, donating or sponsoring Foundation events.</p>
+      </article>
     </div>
   </div>
 </section>
@@ -156,7 +166,7 @@
   © Round Rock Fire Foundation · <a href="/">Home</a> · <a href="mailto:info@roundrockfirefoundation.org">info@roundrockfirefoundation.org</a> · (512) 967-1007
 </footer>
 
-<script src="/assets/page-nav.js?v=20261116-phone-rows" defer></script>
+<script src="/assets/page-nav.js?v=20261220-programs-archive" defer></script>
 
 </body>
 </html>

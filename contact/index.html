@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/assets/page-shell.css?v=20261220-ctxcf-fiscal" />
+<link rel="stylesheet" href="/assets/page-shell.css?v=20261220-programs-archive" />
 <style>
 .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 56px; align-items: start; }
 @media (max-width: 880px) { .contact-grid { grid-template-columns: 1fr; gap: 32px; } }
@@ -66,6 +66,8 @@ form textarea { resize: vertical; min-height: 130px; }
 .form-check input { width: auto; margin: 0; }
 .form-note { font-size: 13px; color: var(--text-dim); margin: 16px 0 0; text-align: center; }
 </style>
+<link rel="stylesheet" href="/assets/foundation.css?v=20261220-programs-archive" />
+<script src="/assets/nav-disclosures.js?v=20261220-programs-archive" defer></script>
 </head>
 <body>
 
@@ -77,7 +79,7 @@ form textarea { resize: vertical; min-height: 130px; }
         <span class="rrff-brand-2">FIRE FOUNDATION</span>
       </a>
       <div class="rrff-nav-links"></div>
-      <button class="rrff-menu-btn" type="button" aria-label="Open menu" onclick="document.getElementById('rrff-mobile-menu').classList.toggle('is-open')">
+      <button class="rrff-menu-btn" type="button" aria-label="Open menu" aria-controls="rrff-mobile-menu" aria-expanded="false">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
       </button>
     </div>
@@ -152,6 +154,7 @@ form textarea { resize: vertical; min-height: 130px; }
       <form class="contact-form" action="https://formspree.io/f/xkoezqpp" method="POST">
         <p class="section-eyebrow" style="margin-bottom: 8px;">Send a message</p>
         <h2 class="section-title" style="font-size: 26px; margin: 0 0 22px;">Tell us how we can help.</h2>
+        <p class="required-note">An asterisk (*) marks required fields.</p>
 
         <div class="form-row">
           <div>
@@ -170,7 +173,7 @@ form textarea { resize: vertical; min-height: 130px; }
             <input type="email" id="email" name="_replyto" required autocomplete="email" />
           </div>
           <div>
-            <label for="phone">Phone</label>
+            <label for="phone">Phone (optional)</label>
             <input type="tel" id="phone" name="phone" autocomplete="tel" />
           </div>
         </div>
@@ -186,7 +189,7 @@ form textarea { resize: vertical; min-height: 130px; }
         <input type="hidden" name="_subject" value="New contact form submission — RRFF" />
         <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
 
-        <button type="submit" class="btn btn-primary btn-block">Submit</button>
+        <button type="submit" class="btn btn-primary btn-block">Send Message</button>
         <p class="form-note">We'll reply by email within 2 business days.</p>
       </form>
 
@@ -201,7 +204,7 @@ form textarea { resize: vertical; min-height: 130px; }
   © Round Rock Fire Foundation · <a href="/">Home</a> · <a href="mailto:info@roundrockfirefoundation.org">info@roundrockfirefoundation.org</a> · (512) 967-1007
 </footer>
 
-<script src="/assets/page-nav.js?v=20261116-phone-rows" defer></script>
+<script src="/assets/page-nav.js?v=20261220-programs-archive" defer></script>
 
 </body>
 </html>

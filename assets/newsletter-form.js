@@ -28,7 +28,7 @@
         <p class="rrff-newsletter-lede">Stories, events, and one annual ask — sent only when there is something worth saying.</p>
 
         <div class="rrff-newsletter-card">
-          <form class="rrff-newsletter-form" action="${MAILCHIMP_ACTION}" method="post" target="_blank" novalidate>
+          <form class="rrff-newsletter-form" action="${MAILCHIMP_ACTION}" method="post" target="_blank" rel="noopener">
             <div class="rrff-newsletter-field">
               <label for="rrff-fname">First name <span class="rrff-optional">(optional)</span></label>
               <div class="rrff-newsletter-input-wrap rrff-newsletter-input-wrap--icon">

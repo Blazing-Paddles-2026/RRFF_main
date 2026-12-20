@@ -1,0 +1,156 @@
+/* Foundation navigation and typography shared by the homepage and standalone pages. */
+@import url("/sponsor/assets/fonts.css");
+:root {
+  --rrff-navy: #040e27;
+  --rrff-flame: #771720;
+  --rrff-gold: #9d8346;
+  --rrff-light-gold: #d7bd84;
+  --rrff-title: "Source Serif 3", "Source Serif Pro", Georgia, serif;
+  --rrff-body: "Lora", Georgia, serif;
+  --rrff-ui: Inter, system-ui, sans-serif;
+}
+nav.rrff-nav, nav[data-rrff-horizontal] {
+  background-color: rgba(4, 14, 39, .98) !important;
+  border-bottom: 1px solid rgba(157, 131, 70, .6);
+  font-family: var(--rrff-ui);
+}
+.rrff-nav .rrff-brand-2, nav[data-rrff-horizontal] [data-rrff-icon-added] .text-gold,
+.rrff-nav .rrff-nav-links > a:hover, .rrff-nav .rrff-dropdown > button:hover,
+.rrff-main-links > a:hover, .rrff-main-dd-btn:hover {
+  color: var(--rrff-light-gold);
+}
+.rrff-nav .rrff-nav-links > .rrff-donate, .rrff-nav .rrff-donate-mobile,
+nav[data-rrff-horizontal] a.bg-gold {
+  color: #fff !important;
+  background: var(--rrff-flame) !important;
+  box-shadow: inset 0 0 0 1px var(--rrff-gold);
+  min-height: 44px;
+  align-items: center;
+}
+.rrff-nav .rrff-nav-links > .rrff-donate:hover, .rrff-nav .rrff-donate-mobile:hover,
+nav[data-rrff-horizontal] a.bg-gold:hover { background: #912631 !important; }
+:is(.rrff-dropdown-menu, .rrff-main-dd-menu) {
+  background: var(--rrff-navy);
+  border-color: rgba(157,131,70,.65);
+  min-width: 17rem;
+  max-height: calc(100vh - 9rem);
+  max-height: calc(100dvh - 9rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+:is(.rrff-dropdown, .rrff-main-dd):not(.is-open) > :is(.rrff-dropdown-menu, .rrff-main-dd-menu) {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+:is(.rrff-dropdown, .rrff-main-dd).is-open > :is(.rrff-dropdown-menu, .rrff-main-dd-menu) {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+:is(.rrff-dropdown-menu, .rrff-main-dd-menu) a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  white-space: normal;
+  color: #fff;
+}
+:is(.rrff-dropdown-menu, .rrff-main-dd-menu) a:is(:hover,:focus-visible) {
+  background: rgba(157,131,70,.2);
+  color: #f7e8c8;
+}
+:is(.rrff-nav, nav[data-rrff-horizontal], .contact-form, .volunteer-form, .what-grid) :focus-visible {
+  outline: 2px solid var(--rrff-light-gold);
+  outline-offset: 2px;
+}
+body:has(.rrff-nav) { --gold: var(--rrff-light-gold); --gold-hover: #f0dba9; }
+body:has(.rrff-nav) :is(.hero h1, .section-title, .info-card h3, .value-card h4, .tagline p),
+main > section.min-h-screen h1 { font-family: var(--rrff-title); text-wrap: balance; }
+body:has(.rrff-nav) :is(.hero-lede, .what-grid p, .value-card p),
+main > section.min-h-screen p { font-family: var(--rrff-body); }
+main > section.min-h-screen .rrff-tagline {
+  color: #ead5a7;
+  max-width: 35rem;
+  font-size: clamp(1rem, 1.45vw, 1.25rem);
+  line-height: 1.55;
+  text-wrap: balance;
+  margin-block: 1rem 1.5rem;
+}
+main > section.min-h-screen .text-gold, .rrff-conference-actions a { color: var(--rrff-light-gold); }
+footer.site-footer, .channel-text, .channel-text a, .volunteer-form,
+.contact-form, .contact-grid > *, .form-row > * { min-width: 0; overflow-wrap: anywhere; }
+form:is(.contact-form, .volunteer-form) :is(input:not([type=checkbox]), textarea),
+.rrff-newsletter-form input { min-width: 0; font-size: 16px; }
+form:is(.contact-form, .volunteer-form) button { min-height: 44px; text-align: center; }
+.required-note { margin: 0 0 1.25rem; color: var(--text-muted); font-size: .875rem; }
+:is(.contact-form, .volunteer-form) .form-note { color: var(--text-muted); }
+:where(.rrff-nav, nav[data-rrff-horizontal]) ~ main [id],
+form :is(input, select, textarea) { scroll-margin-top: 9rem; }
+
+@media (min-width: 768px) {
+  .rrff-main-links, .rrff-nav-links { gap: clamp(.45rem, 1.2vw, 1.4rem); }
+  :is(.rrff-main-links, .rrff-nav-links) > a,
+  .rrff-main-dd > button, .rrff-dropdown > button { display: inline-flex; align-items: center; min-height: 44px; }
+  :is(.rrff-main-dd,.rrff-dropdown):nth-child(2) > :is(.rrff-main-dd-menu,.rrff-dropdown-menu) {
+    left: 0; transform: none;
+  }
+}
+@media (min-width: 768px) and (max-width: 1150px) {
+  nav[data-rrff-horizontal] [data-rrff-mobile-donate], .rrff-nav-row { height: auto; flex-wrap: wrap; }
+  nav[data-rrff-horizontal] [data-rrff-icon-added], .rrff-nav .rrff-brand { min-height: 3.5rem; }
+  .rrff-main-links, .rrff-nav-links { flex-basis: 100%; margin-left: 0; padding-bottom: .25rem; gap: .4rem; }
+  .rrff-nav-links > a, .rrff-nav-links > .rrff-dropdown > button,
+  .rrff-main-links > a, .rrff-main-dd-btn { font-size: clamp(.76rem, 1.55vw, .875rem); }
+  .rrff-nav .rrff-nav-links > .rrff-donate, .rrff-main-links > a.bg-gold { padding-inline: .8rem !important; }
+  nav[data-rrff-horizontal] + main { padding-top: 3rem; }
+}
+@media (max-width: 767px) {
+  /* Keep every link visible across two rows, with Donate beside the logo. */
+  .rrff-nav .rrff-nav-links, nav[data-rrff-horizontal] .rrff-main-links {
+    grid-template-columns: repeat(12,minmax(0,1fr));
+    gap: 0;
+    padding-block: .125rem .25rem;
+  }
+  :is(.rrff-nav-links, .rrff-main-links) > :nth-child(n) { grid-column: span 4; min-width: 0; }
+  :is(.rrff-nav-links, .rrff-main-links) > :nth-child(1) { grid-column: span 2; }
+  :is(.rrff-nav-links, .rrff-main-links) > :nth-child(2),
+  :is(.rrff-nav-links, .rrff-main-links) > :nth-child(4) { grid-column: span 3; }
+  :is(.rrff-nav-links, .rrff-main-links) > a:nth-child(7) { grid-column: span 4; }
+  .rrff-nav-links > .rrff-dropdown > button, .rrff-main-links .rrff-main-dd-btn,
+  .rrff-nav-links > a, .rrff-main-links > a {
+    gap: .125rem;
+    font-size: clamp(.77rem, 3.55vw, .875rem);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .rrff-nav-links > .rrff-dropdown > button::after, .rrff-main-links .rrff-main-dd-btn::after {
+    flex-shrink: 0;
+    margin-inline: 0 2px;
+    width: 5px;
+    height: 5px;
+  }
+  :is(.rrff-nav,nav[data-rrff-horizontal]) :is(.rrff-main-dd-menu, .rrff-dropdown-menu) {
+    min-width: 0;
+    max-height: calc(100vh - 11rem);
+    max-height: max(5rem, calc(100dvh - 11rem));
+    overscroll-behavior: contain;
+  }
+  :where(.rrff-nav, nav[data-rrff-horizontal]) ~ main [id],
+  form :is(input, select, textarea) { scroll-margin-top: 11rem; }
+  .container, .container-narrow { padding-inline: 1.125rem; }
+  form.contact-form, form.volunteer-form { padding: 1.25rem; }
+  .rrff-nav + main .hero { padding-block: 2.25rem; }
+  .rrff-nav + main .band { padding-block: 2.5rem; }
+  .rrff-nav + main .hero h1 { font-size: clamp(2rem, 9.4vw, 2.7rem); }
+  main > section.min-h-screen > div.pt-32 { padding-top: 2rem !important; }
+}
+@media (max-width: 380px) {
+  .rrff-nav .rrff-brand { column-gap: 6px; }
+  .rrff-nav .rrff-brand-2 { letter-spacing: .13em; }
+  nav[data-rrff-horizontal] [data-rrff-icon-added] { gap: 6px !important; }
+  .rrff-nav .rrff-donate-mobile, nav[data-rrff-horizontal] a.bg-gold { padding-inline: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html, body { scroll-behavior: auto; }
+  .rrff-main-dd-menu, .rrff-dropdown-menu { transition: none; }
+}

@@ -22,7 +22,10 @@
         { label: 'Contact Us',            href: '/contact/' },
     ] },
     { type: 'group', label: 'Our Programs', items: [
-        { label: 'The 1884 Fund', href: '#/the-1884-fund' },
+        { label: 'Family Support', href: '/sponsor/programs/family-support/' },
+        { label: 'The 1884 Fund – Crisis Relief', href: '#/the-1884-fund' },
+        { label: 'Mental Health Support', href: '/sponsor/programs/wellness-peer-support/' },
+        { label: 'Community-Centered Giving', href: '/sponsor/programs/community-outreach/' },
     ] },
     { type: 'group', label: 'Our Events', items: [
         { label: 'All Events', href: '/events/' },
@@ -45,21 +48,11 @@
     const wrap = document.createElement('div');
     wrap.className = 'rrff-main-dd';
     wrap.innerHTML = `
-      <button type="button" class="text-sm transition-colors text-white/80 hover:text-gold rrff-main-dd-btn" aria-haspopup="true" aria-expanded="false">${label}</button>
-      <div class="rrff-main-dd-menu" role="menu">
-        ${items.map(i => i.heading ? `<div role="presentation" style="display:block;margin:8px 0 4px;padding:10px 14px 4px;border-top:1px solid rgba(255,255,255,.12);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#9D8346;">${i.label}</div>` : `<a href="${i.href}" role="menuitem"${/^https?:/.test(i.href) ? ' target="_blank" rel="noopener noreferrer"' : ''}>${i.label}</a>${registrationNote(i)}`).join('')}
+      <button type="button" class="text-sm transition-colors text-white/80 hover:text-gold rrff-main-dd-btn" aria-expanded="false">${label}</button>
+      <div class="rrff-main-dd-menu">
+        ${items.map(i => i.heading ? `<div role="presentation" style="display:block;margin:8px 0 4px;padding:10px 14px 4px;border-top:1px solid rgba(255,255,255,.12);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#d3b779;">${i.label}</div>` : `<a href="${i.href}"${/^https?:/.test(i.href) ? ' target="_blank" rel="noopener noreferrer"' : ''}>${i.label}</a>${registrationNote(i)}`).join('')}
       </div>
     `;
-    const btn = wrap.querySelector('button');
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const open = wrap.classList.toggle('is-open');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      // Close other dropdowns
-      document.querySelectorAll('.rrff-main-dd.is-open').forEach(d => {
-        if (d !== wrap) { d.classList.remove('is-open'); d.querySelector('button')?.setAttribute('aria-expanded','false'); }
-      });
-    });
     return wrap;
   }
 
@@ -128,7 +121,7 @@
         html.push(`<div class="pt-2 pb-1 text-[11px] tracking-[0.2em] uppercase text-gold font-semibold">${item.label}</div>`);
         item.items.forEach(sub => {
           if (sub.heading) {
-            html.push(`<div style="display:block;margin:8px 0 4px;padding:10px 14px 4px;border-top:1px solid rgba(255,255,255,.12);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#9D8346;">${sub.label}</div>`);
+            html.push(`<div style="display:block;margin:8px 0 4px;padding:10px 14px 4px;border-top:1px solid rgba(255,255,255,.12);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#d3b779;">${sub.label}</div>`);
             return;
           }
           html.push(`<a href="${sub.href}" class="block pl-3 py-1.5 text-sm transition-colors text-white/70 hover:text-gold"${/^https?:/.test(sub.href) ? ' target="_blank" rel="noopener noreferrer"' : ''}>${sub.label}</a>${registrationNote(sub, true)}`);
@@ -177,14 +170,6 @@
     rewriteMobile();
     addMobileDonate();
   }
-
-  // Close dropdowns on outside click
-  document.addEventListener('click', () => {
-    document.querySelectorAll('.rrff-main-dd.is-open').forEach(d => {
-      d.classList.remove('is-open');
-      d.querySelector('button')?.setAttribute('aria-expanded','false');
-    });
-  });
 
   // Initial + react to SPA mutations
   function init() {

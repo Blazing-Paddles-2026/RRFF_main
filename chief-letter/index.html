@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/assets/page-shell.css?v=20261220-ctxcf-fiscal" />
+<link rel="stylesheet" href="/assets/page-shell.css?v=20261220-programs-archive" />
 <style>
 .letter-layout { display: grid; grid-template-columns: 320px 1fr; gap: 56px; align-items: start; }
 @media (max-width: 880px) { .letter-layout { grid-template-columns: 1fr; gap: 32px; } }
@@ -56,6 +56,8 @@
 }
 .signature .sig-title { font-size: 14px; color: var(--text-muted); margin: 0; letter-spacing: 0.3px; }
 </style>
+<link rel="stylesheet" href="/assets/foundation.css?v=20261220-programs-archive" />
+<script src="/assets/nav-disclosures.js?v=20261220-programs-archive" defer></script>
 </head>
 <body>
 
@@ -67,7 +69,7 @@
         <span class="rrff-brand-2">FIRE FOUNDATION</span>
       </a>
       <div class="rrff-nav-links"></div>
-      <button class="rrff-menu-btn" type="button" aria-label="Open menu" onclick="document.getElementById('rrff-mobile-menu').classList.toggle('is-open')">
+      <button class="rrff-menu-btn" type="button" aria-label="Open menu" aria-controls="rrff-mobile-menu" aria-expanded="false">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
       </button>
     </div>
@@ -141,7 +143,7 @@
   © Round Rock Fire Foundation · <a href="/">Home</a> · <a href="mailto:info@roundrockfirefoundation.org">info@roundrockfirefoundation.org</a> · (512) 967-1007
 </footer>
 
-<script src="/assets/page-nav.js?v=20261116-phone-rows" defer></script>
+<script src="/assets/page-nav.js?v=20261220-programs-archive" defer></script>
 
 </body>
 </html>

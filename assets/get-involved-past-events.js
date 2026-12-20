@@ -59,7 +59,10 @@
       spouse.querySelector('.text-gold.text-xs').textContent = 'November 5–7, 2027';
       var spouseDescription = spouse.querySelector('p');
       spouseDescription.textContent = 'A hands-on weekend for firefighter couples in Round Rock, Texas.';
-      spouse.querySelector('a').textContent = 'Registration opens April 1';
+      var actions = document.createElement('div');
+      actions.className = 'rrff-conference-actions is-stacked';
+      actions.innerHTML = '<button type="button" disabled>Registration opens April 1</button><a href="https://spouseconference.roundrockfirefoundation.org/" target="_blank" rel="noopener noreferrer">Conference details<span aria-hidden="true"> →</span></a>';
+      spouse.querySelector('a').replaceWith(actions);
     }
     var completed = [spousePast, blazing, foundation];
     for (var j = 0; j < completed.length; j++) {

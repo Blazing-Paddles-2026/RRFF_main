@@ -1,0 +1,40 @@
+/* Foundation listings show the opening date. The conference team manages registration. */
+.rrff-conference-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  max-width: 100%;
+  font-size: .875rem;
+  line-height: 1.45;
+}
+.rrff-conference-actions button:disabled {
+  box-sizing: border-box;
+  max-width: 100%;
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  color: #f1dfb4;
+  -webkit-text-fill-color: currentColor;
+  background: rgba(157, 131, 70, .14);
+  border: 1px solid rgba(157, 131, 70, .65);
+  border-radius: 999px;
+  padding: 8px 14px;
+  white-space: normal;
+  opacity: 1;
+  cursor: default;
+}
+.rrff-conference-actions a {
+  color: #e2b236;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+.rrff-conference-actions a:hover,
+.rrff-conference-actions a:focus-visible { text-decoration: underline; }
+@media (min-width: 768px) {
+  .rrff-conference-actions.is-stacked {
+    flex-direction: column;
+    flex-shrink: 0;
+    align-items: center;
+  }
+}

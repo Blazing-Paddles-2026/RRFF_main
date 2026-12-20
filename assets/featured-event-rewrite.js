@@ -32,22 +32,12 @@
       spouse.querySelector('p.text-xs').textContent = 'November 5–7, 2027';
       var spouseDescription = spouse.querySelector('p.text-sm');
       spouseDescription.textContent = 'Join us in Round Rock for an immersive, hands-on weekend built to strengthen firefighter marriages through shared experiences, expert guidance, and lasting connections.';
-      spouse.querySelector('.flex.flex-wrap').innerHTML = '<a href="https://spouseconference.roundrockfirefoundation.org/" target="_blank" rel="noopener noreferrer" class="text-sm inline-flex items-center gap-1 text-gold hover:underline">Registration opens April 1</a>';
+      var actions = spouse.querySelector('.flex.flex-wrap');
+      actions.className = 'rrff-conference-actions';
+      actions.innerHTML = '<button type="button" disabled>Registration opens April 1</button><a href="https://spouseconference.roundrockfirefoundation.org/" target="_blank" rel="noopener noreferrer">Conference details<span aria-hidden="true"> →</span></a>';
     }
     var label = blazing.querySelector('.text-xs.font-semibold');
     if (label) label.textContent = 'Past Event';
-    var paragraphs = blazing.querySelectorAll('p');
-    for (var p = 0; p < paragraphs.length; p++) {
-      if ((paragraphs[p].textContent || '').indexOf('community pickleball tournament') !== -1) {
-        paragraphs[p].textContent = 'Held October 10, 2026, at Tejas Pickleball Club in Georgetown, TX, to support Round Rock Fire Foundation programs.';
-      }
-    }
-    var links = blazing.querySelectorAll('a');
-    for (var a = 0; a < links.length; a++) {
-      var href = links[a].getAttribute('href') || '';
-      if (href.indexOf('fluidpb') !== -1) links[a].remove();
-      else if (href.indexOf('pickleball.roundrockfirefoundation.org') !== -1) links[a].textContent = 'View event page';
-    }
     var past = document.createElement('section');
     past.setAttribute('aria-labelledby', 'home-past-events-heading');
     past.style.marginTop = '48px';
