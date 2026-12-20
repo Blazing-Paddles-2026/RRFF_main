@@ -45,6 +45,11 @@
       (() => {
         const target = '/sponsor/';
         function redirect() {
+          // Direct past donation bookmarks to the RRFF fund. Drop any old checkout parameters.
+          if (/^#\/donate\/?(?:[?#]|$)/i.test(location.hash)) {
+            location.replace('https://ctxcf.fcsuite.com/erp/donate/create/fund?funit_id=1111');
+            return;
+          }
           // Keep bookmarks to the retired board view working.
           if (/^#\/board\/?(?:[?#]|$)/i.test(location.hash)) {
             location.replace('/board/' + location.hash.replace(/^#\/board\/?/i, ''));
@@ -82,7 +87,7 @@
         }, true);
       })();
     </script>
-    <script type="module" crossorigin src="./assets/index-v2wRnCXj.js?v=20261220-2027"></script>
+    <script type="module" crossorigin src="./assets/index-v2wRnCXj.js?v=20261220-ctxcf"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-CVh8ElnR.css">
     <link rel="stylesheet" href="./assets/menu-fix.css">
     <link rel="stylesheet" href="./assets/chap-page-tweaks.css">
