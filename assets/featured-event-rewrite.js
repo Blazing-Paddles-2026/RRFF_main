@@ -27,6 +27,7 @@
       var archivedCard = spousePast.querySelector('.rounded-xl');
       archivedCard.querySelector('h3').textContent = '2026 RRFF National Spouse Conference';
       archivedCard.querySelector('.text-xs.font-semibold').textContent = 'Past Event';
+      archivedCard.querySelector('p.text-xs').textContent = 'November 6–8, 2026';
       archivedCard.querySelector('p.text-sm').textContent = 'Held November 6–8, 2026, bringing firefighter couples together in Round Rock for hands-on training, connection, and resilience.';
       archivedCard.querySelector('.flex.flex-wrap').innerHTML = '<a href="/events/#spouse-conference-2026" class="text-sm inline-flex items-center gap-1 text-gold hover:underline">View past event</a>';
       spouse.querySelector('h3').textContent = '2027 RRFF National Spouse Conference';

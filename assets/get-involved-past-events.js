@@ -49,6 +49,7 @@
     if (spouse) {
       spousePast = spouse.cloneNode(true);
       spousePast.querySelector('h4').textContent = '2026 National Spouse Conference';
+      spousePast.querySelector('.text-gold.text-xs').textContent = 'November 6–8, 2026';
       spousePast.querySelector('p').textContent = 'Held November 6–8, 2026, bringing firefighter couples together for hands-on training, connection, and resilience.';
       var pastLink = spousePast.querySelector('a');
       pastLink.href = '/events/#spouse-conference-2026';
