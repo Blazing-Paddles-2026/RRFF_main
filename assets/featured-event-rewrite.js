@@ -53,7 +53,7 @@
     var links = blazing.querySelectorAll('a');
     for (var a = 0; a < links.length; a++) {
       var href = links[a].getAttribute('href') || '';
-      if (href.indexOf('fluidpb') !== -1 || /^\/sponsor\/?$/.test(href)) links[a].remove();
+      if (href.indexOf('fluidpb') !== -1) links[a].remove();
       else if (href.indexOf('pickleball.roundrockfirefoundation.org') !== -1) links[a].textContent = 'View event page';
     }
     var past = document.createElement('section');
