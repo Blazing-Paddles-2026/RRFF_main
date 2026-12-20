@@ -236,6 +236,27 @@
 .member-open{display:block}.member-role,.member-more,.president-eyebrow,.officer-badge{font-size:14px}
 .member-photo img[src$="/diedra-brownell-2026.jpg"],
 .bio-photo img[src$="/diedra-brownell-2026.jpg"] { transform: scale(1.035); }
+/* Leave headroom and center Jeff within the same circle as the other portraits.
+   Use the stone wall at the left edge of the original as the backdrop. */
+.member-card[data-member="paull"] .member-photo {
+  position: relative;
+  background: #c6c9c5 url("/images/board/web/jeff-paull.jpg") left top / 400% auto no-repeat;
+}
+.member-card[data-member="paull"] .member-photo img {
+  position: absolute;
+  max-width: none;
+  width: 89%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  left: -5%;
+  top: 11%;
+  display: block;
+  transform: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 1.1%), linear-gradient(to right, black 90%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, transparent, black 1.1%), linear-gradient(to right, black 90%, transparent);
+  mask-composite: intersect;
+}
 </style>
 </head>
 <body>

@@ -7,6 +7,29 @@
 <link rel="icon" href="/images/rrff-icon-transparent.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/page-shell.css?v=20261116-phone-rows"><link rel="stylesheet" href="/assets/board-profiles.css?v=20261130">
+<style>
+/* Leave headroom and center Jeff within the same circle as the other portraits.
+   Use the stone wall at the left edge of the original as the backdrop. */
+.profile-portrait {
+  position: relative;
+  background: #c6c9c5 url("/images/board/web/jeff-paull.jpg") left top / 400% auto no-repeat;
+}
+.profile-portrait img {
+  position: absolute;
+  max-width: none;
+  width: 89%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  left: -5%;
+  top: 11%;
+  display: block;
+  transform: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 1.1%), linear-gradient(to right, black 90%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, transparent, black 1.1%), linear-gradient(to right, black 90%, transparent);
+  mask-composite: intersect;
+}
+</style>
 </head><body><a class="skip-link" href="#main">Skip to content</a><nav class="rrff-nav" aria-label="Primary">
   <div class="rrff-nav-inner">
     <div class="rrff-nav-row">
