@@ -160,13 +160,11 @@
 
 /* Executive Director: full-width, photo beside text */
 .president-card { flex-direction: row; text-align: left; padding: 0; }
-.president-card .member-photo { flex: 0 0 280px; aspect-ratio: 4 / 5; }
 .president-card .member-body { justify-content: center; padding: 32px 36px; }
 .president-card .member-body::before { display: none; }
 .president-card .president-eyebrow { align-self: flex-start; }
 @media (max-width: 620px) {
   .president-card { flex-direction: column; }
-  .president-card .member-photo { flex-basis: auto; }
   .president-card .member-body { padding: 22px; }
 }
 
@@ -210,11 +208,11 @@
 .member-body { padding: 22px 22px 20px 18px; }
 .member-body::before { display: none; }
 .president-card { align-items: center; }
-.president-card .member-photo { flex: 0 0 auto; width: 104px; height: 104px; aspect-ratio: 1 / 1; margin: 26px 0 26px 30px; }
+.president-card .member-photo { margin: 26px 0 26px 30px; }
 .president-card .member-body { padding: 26px 30px 26px 22px; }
 @media (max-width: 620px) {
   .president-card { flex-direction: row; }
-  .president-card .member-photo { width: 84px; height: 84px; margin: 22px 0 0 22px; flex-basis: auto; }
+  .president-card .member-photo { margin: 22px 0 0 22px; }
   .president-card .member-body { padding: 22px 22px 20px 18px; }
 }
 /* Bio pop-up: small round photo beside the name */
