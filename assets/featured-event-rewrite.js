@@ -1,7 +1,4 @@
-/**
- * Archive completed Blazing Paddles listings on the homepage.
- * The compiled homepage still contains the older Foundation Night feature.
- */
+/** Place completed homepage events under Past Events, most recent first. */
 (function () {
   'use strict';
   function patch() {
@@ -37,7 +34,6 @@
       spouseDescription.textContent = 'Join us in Round Rock for an immersive, hands-on weekend built to strengthen firefighter marriages through shared experiences, expert guidance, and lasting connections.';
       spouse.querySelector('.flex.flex-wrap').innerHTML = '<a href="https://spouseconference.roundrockfirefoundation.org/" target="_blank" rel="noopener noreferrer" class="text-sm inline-flex items-center gap-1 text-gold hover:underline">Registration opens April 1</a>';
     }
-    if (foundation) foundation.parentElement.style.display = 'none';
     var label = blazing.querySelector('.text-xs.font-semibold');
     if (label) label.textContent = 'Past Event';
     var paragraphs = blazing.querySelectorAll('p');
@@ -63,6 +59,7 @@
     pastList.className = 'space-y-6';
     if (spousePast) pastList.appendChild(spousePast);
     pastList.appendChild(wrapper);
+    if (foundation) pastList.appendChild(foundation.parentElement);
     past.appendChild(heading);
     past.appendChild(pastList);
     list.parentElement.appendChild(past);

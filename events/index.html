@@ -188,7 +188,13 @@
   transition: border-color 0.2s;
   opacity: 0.92;
 }
-#spouse-conference-2026 { scroll-margin-top: 110px; }
+#spouse-conference-2026, #foundation-night-2026, #past-events { scroll-margin-top: 110px; }
+#foundation-night-2026 { grid-column: 1 / -1; }
+#foundation-night-2026 .past-event-image { aspect-ratio: auto; min-height: 175px; }
+#foundation-night-2026 img { position: absolute; inset: 0; padding: 0; object-fit: cover; object-position: 95% center; }
+@media (max-width: 540px) {
+  #foundation-night-2026 .past-event-image { min-height: 0; aspect-ratio: 3 / 1; }
+}
 @media (max-width: 540px) {
   .past-event-card { grid-template-columns: 1fr; }
 }
@@ -409,9 +415,9 @@
 
 
 
-      <article class="past-event-card">
+      <article class="past-event-card" id="foundation-night-2026">
         <div class="past-event-image">
-          <img src="/images/foundation-night-flyer-2026.jpg" alt="Round Rock Fire Foundation Night at Dell Diamond — May 29, 2026" loading="lazy" />
+          <img src="/images/express-appreciation-night-equipment-bg.jpg" alt="" loading="lazy" />
           <span class="past-event-badge">Past Event</span>
         </div>
         <div class="past-event-body">
@@ -423,7 +429,7 @@
           <p class="past-event-blurb">
             The Round Rock Express reported <strong>254 fundraiser tickets sold</strong> and <strong>more than $1,000 raised</strong> to support Round Rock firefighters and their families. Thank you to everyone who made our inaugural Foundation Night a success, from the fans in the stands to the crews who brought the pregame apparatus, Pipes &amp; Drums, Honor Guard, and ceremonial first pitch to Dell Diamond.
           </p>
-          <a class="past-event-link" href="/foundation-night/">View event page →</a>
+          <a class="past-event-link" href="/foundation-night/">View event recap →</a>
         </div>
       </article>
 
@@ -450,7 +456,7 @@
   © Round Rock Fire Foundation · <a href="/">Home</a> · <a href="mailto:info@roundrockfirefoundation.org">info@roundrockfirefoundation.org</a> · (512) 967-1007
 </footer>
 
-<script src="/assets/page-nav.js?v=20261220-2027" defer></script>
+<script src="/assets/page-nav.js?v=20261220-foundation-night-recap" defer></script>
 
 </body>
 </html>

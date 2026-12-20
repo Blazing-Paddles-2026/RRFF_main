@@ -28,6 +28,7 @@
         { label: 'Past Events', heading: true },
         { label: 'National Spouse Conference · November 6–8, 2026', href: '/events/#spouse-conference-2026' },
         { label: 'Blazing Paddles Pickleball Tournament', href: 'https://pickleball.roundrockfirefoundation.org/' },
+        { label: 'Foundation Night at Dell Diamond', href: '/foundation-night/' },
       ],
     },
     pressRoom:  { label: 'Press Room',  href: '/#/press-room' },
