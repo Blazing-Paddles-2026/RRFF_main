@@ -1,7 +1,7 @@
 /* Foundation navigation and typography shared by the homepage and standalone pages. */
 @import url("/sponsor/assets/fonts.css");
 :root {
-  --rrff-navy: #040e27;
+  --rrff-header-background: #000000;
   --rrff-flame: #771720;
   --rrff-gold: #9d8346;
   --rrff-light-gold: #d7bd84;
@@ -10,7 +10,7 @@
   --rrff-ui: Inter, system-ui, sans-serif;
 }
 nav.rrff-nav, nav[data-rrff-horizontal] {
-  background-color: rgba(4, 14, 39, .98) !important;
+  background: var(--rrff-header-background) !important;
   border-bottom: 1px solid rgba(157, 131, 70, .6);
   font-family: var(--rrff-ui);
 }
@@ -30,7 +30,7 @@ nav[data-rrff-horizontal] a.bg-gold {
 .rrff-nav .rrff-nav-links > .rrff-donate:hover, .rrff-nav .rrff-donate-mobile:hover,
 nav[data-rrff-horizontal] a.bg-gold:hover { background: #912631 !important; }
 :is(.rrff-dropdown-menu, .rrff-main-dd-menu) {
-  background: var(--rrff-navy);
+  background: var(--rrff-header-background);
   border-color: rgba(157,131,70,.65);
   min-width: 17rem;
   max-height: calc(100vh - 9rem);
