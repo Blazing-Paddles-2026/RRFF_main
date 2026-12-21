@@ -25,13 +25,13 @@
       archivedCard.querySelector('h3').textContent = '2026 RRFF National Spouse Conference';
       archivedCard.querySelector('.text-xs.font-semibold').textContent = 'Past Event';
       archivedCard.querySelector('p.text-xs').textContent = 'November 6–8, 2026';
-      archivedCard.querySelector('p.text-sm').textContent = 'Held November 6–8, 2026, bringing firefighter couples together in Round Rock for hands-on training, connection, and resilience.';
+      archivedCard.querySelector('p.text-sm').textContent = 'Firefighters and their partners trained side by side in Round Rock and practiced ways to communicate under pressure.';
       archivedCard.querySelector('.flex.flex-wrap').innerHTML = '<a href="/events/#spouse-conference-2026" class="text-sm inline-flex items-center gap-1 text-gold hover:underline">View past event</a>';
       spouse.querySelector('h3').textContent = '2027 RRFF National Spouse Conference';
       spouse.querySelector('.text-xs.font-semibold').textContent = 'Upcoming Event';
       spouse.querySelector('p.text-xs').textContent = 'November 5–7, 2027';
       var spouseDescription = spouse.querySelector('p.text-sm');
-      spouseDescription.textContent = 'Join us in Round Rock for an immersive, hands-on weekend built to strengthen firefighter marriages through shared experiences, expert guidance, and lasting connections.';
+      spouseDescription.textContent = 'Firefighters and their partners spend a weekend in Round Rock practicing communication skills during hands-on training and talking about life at home between shifts.';
       var actions = spouse.querySelector('.flex.flex-wrap');
       actions.className = 'rrff-conference-actions';
       actions.innerHTML = '<button type="button" disabled>Registration opens April 1</button><a href="https://spouseconference.roundrockfirefoundation.org/" target="_blank" rel="noopener noreferrer">Conference details<span aria-hidden="true"> →</span></a>';
