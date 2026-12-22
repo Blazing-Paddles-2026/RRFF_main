@@ -75,7 +75,7 @@
           if (/October\s+18,\s*2026/.test(spans[s].textContent || '')) spans[s].textContent = 'October 10, 2026';
         }
         var description = card.querySelector('p');
-        if (description) description.textContent = 'Players competed at Tejas Pickleball Club in Georgetown while families enjoyed games and face painting off the court.';
+        if (description) description.textContent = 'Held at Tejas Pickleball Club in Georgetown, TX, to support Round Rock Fire Foundation programs.';
         var links = card.querySelectorAll('a');
         for (var a = 0; a < links.length; a++) {
           var href = links[a].getAttribute('href') || '';

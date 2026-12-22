@@ -9,7 +9,7 @@
     if (!nextEvent) return;
     const entry = document.createElement('div');
     entry.setAttribute('data-final-pour-event', 'true');
-    entry.innerHTML = '<article class="rrff-final-pour-event" aria-labelledby="home-final-pour-title"><img src="/images/the-final-pour-logo.webp" width="1280" height="1280" loading="lazy" alt="The Final Pour Bourbon Championship" /><div><p class="rrff-fp-eyebrow">Upcoming fundraiser · March 12, 2027</p><h3 id="home-final-pour-title">The Final Pour</h3><p>At The Rabb House in Round Rock, guests will taste eight bourbons blind over hors d\'oeuvres. Each vote moves a bourbon closer to the championship. First State Bank presents this private fundraiser for Round Rock fire families.</p><p>Ticket and sponsorship details will be announced separately.</p></div></article>';
+    entry.innerHTML = '<article class="rrff-final-pour-event" aria-labelledby="home-final-pour-title"><img src="/images/the-final-pour-logo.webp" width="1280" height="1280" loading="lazy" alt="The Final Pour Bourbon Championship" /><div><p class="rrff-fp-eyebrow">Upcoming fundraiser · March 12, 2027</p><h3 id="home-final-pour-title">The Final Pour</h3><p>A private evening of blind bourbon tasting and hors d\'oeuvres at The Rabb House in Round Rock. Guests vote as eight bourbons advance through a championship bracket.</p><p>Ticket and sponsorship details will be announced separately.</p></div></article>';
     nextEvent.before(entry);
   }
   function init() {
