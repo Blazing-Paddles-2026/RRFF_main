@@ -24,8 +24,8 @@
     wrap.innerHTML = `
       <div class="rrff-newsletter-inner">
         <p class="rrff-newsletter-eyebrow">Stay Connected</p>
-        <h2 class="rrff-newsletter-title">Help build support before it is needed.</h2>
-        <p class="rrff-newsletter-lede">Stories, events, and one annual ask — sent only when there is something worth saying.</p>
+        <h2 class="rrff-newsletter-title">News from the Foundation</h2>
+        <p class="rrff-newsletter-lede">Get updates on programs for fire families and dates for upcoming events. Once a year, we'll invite you to make a gift.</p>
 
         <div class="rrff-newsletter-card">
           <form class="rrff-newsletter-form" action="${MAILCHIMP_ACTION}" method="post" target="_blank" rel="noopener">
