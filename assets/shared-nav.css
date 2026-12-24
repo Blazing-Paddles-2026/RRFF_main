@@ -1,0 +1,190 @@
+/* Header-only rules from page-shell.css, for pages with their own page styles. */
+.rrff-nav, .rrff-nav * { box-sizing: border-box; }
+.rrff-nav { line-height: 1.6; font-size: 16px; }
+.rrff-nav a { text-decoration: none; }
+/* SHARED HEADER (mirrors React app nav) */
+.rrff-nav { position: sticky; top: 0; left: 0; right: 0; z-index: 50;
+  background: hsla(0, 0%, 4%, 0.95); backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px); }
+.rrff-nav-inner { max-width: 80rem; margin: 0 auto; padding: 0 1rem; }
+@media (min-width: 640px) { .rrff-nav-inner { padding: 0 1.5rem; } }
+@media (min-width: 1024px) { .rrff-nav-inner { padding: 0 2rem; } }
+.rrff-nav-row { display: flex; align-items: center; justify-content: space-between; height: 4rem; }
+@media (min-width: 1024px) { .rrff-nav-row { height: 5rem; } }
+.rrff-brand { display: grid; grid-template-columns: 40px auto; align-items: center; column-gap: 12px; line-height: 1.1; text-decoration: none; }
+.rrff-brand::before {
+  content: '';
+  grid-row: 1 / span 2;
+  width: 40px; height: 40px;
+  background-image: url('/images/rrff-icon-transparent.png');
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.rrff-brand-1 { font-size: 13px; font-weight: 700; letter-spacing: 0.05em; color: #fff; }
+.rrff-brand-2 { font-size: 10px; letter-spacing: 0.25em; color: hsl(43, 75%, 55%); text-transform: uppercase; font-weight: 500; }
+.rrff-nav-links { display: none; align-items: center; gap: 1.5rem; }
+@media (min-width: 1024px) { .rrff-nav-links { display: flex; } }
+.rrff-nav-links > a, .rrff-nav-links > .rrff-dropdown > button {
+  font-size: 14px; color: rgba(255,255,255,0.8); text-decoration: none;
+  transition: color 0.18s; background: none; border: 0; font-family: inherit;
+  cursor: pointer; padding: 0; display: inline-flex; align-items: center; gap: 4px;
+}
+.rrff-nav-links a:hover, .rrff-nav-links > .rrff-dropdown > button:hover { color: hsl(43, 75%, 55%); }
+.rrff-nav-links > a.rrff-donate,
+.rrff-donate { background: hsl(43, 75%, 55%) !important; color: hsl(220, 15%, 8%) !important;
+  padding: 0.5rem 1.25rem !important; border-radius: 9999px !important; font-size: 14px !important;
+  font-weight: 600 !important; transition: background 0.18s; display: inline-flex !important; align-items: center !important; }
+.rrff-nav-links > a.rrff-donate:hover,
+.rrff-donate:hover { background: hsl(43, 75%, 65%) !important; color: hsl(220, 15%, 8%) !important; }
+/* Dropdown */
+.rrff-dropdown { position: relative; }
+.rrff-dropdown > button::after {
+  content: ''; display: inline-block; width: 6px; height: 6px;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg); margin-bottom: 3px; margin-left: 2px; opacity: 0.7;
+}
+.rrff-dropdown-menu {
+  position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(4px);
+  min-width: 220px; background: hsl(0,0%,7%); border: 1px solid hsla(0,0%,100%,0.08);
+  border-radius: 12px; padding: 8px; opacity: 0; pointer-events: none;
+  transition: opacity 0.15s, transform 0.15s; box-shadow: 0 18px 40px -16px hsla(0,0%,0%,0.7);
+  z-index: 60;
+}
+.rrff-dropdown:hover .rrff-dropdown-menu,
+.rrff-dropdown:focus-within .rrff-dropdown-menu,
+.rrff-dropdown.is-open .rrff-dropdown-menu {
+  opacity: 1; pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+.rrff-dropdown-menu a {
+  display: block; padding: 10px 12px; font-size: 14px; color: rgba(255,255,255,0.85);
+  border-radius: 8px; line-height: 1.3;
+}
+.rrff-dropdown-menu a:hover { background: hsla(43,75%,55%,0.10); color: hsl(43, 75%, 60%); }
+.rrff-dropdown-menu a.sub { font-size: 12.5px; color: hsl(40,8%,55%); padding: 4px 12px 8px; pointer-events: none; }
+
+.rrff-menu-btn { display: block; background: none; border: none; color: #fff; padding: 0.5rem; cursor: pointer; }
+@media (min-width: 1024px) { .rrff-menu-btn { display: none; } }
+
+/* Mobile-only cluster that pairs Donate + hamburger together on the right */
+.rrff-mobile-right { display: flex; align-items: center; gap: 0.5rem; }
+@media (min-width: 1024px) { .rrff-mobile-right { display: contents; } }
+
+/* Mobile-only Donate pill that sits next to the hamburger so the primary
+   CTA stays visible even when the rest of the nav is collapsed. */
+.rrff-donate-mobile {
+  display: inline-flex;
+  align-items: center;
+  background: hsl(43, 75%, 55%);
+  color: hsl(220, 15%, 8%);
+  padding: 0.4rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.18s;
+  white-space: nowrap;
+}
+.rrff-donate-mobile:hover { background: hsl(43, 75%, 65%); color: hsl(220, 15%, 8%); }
+@media (min-width: 1024px) { .rrff-donate-mobile { display: none; } }
+.rrff-menu-btn svg { width: 24px; height: 24px; }
+.rrff-mobile-menu { display: none; flex-direction: column; padding: 0.5rem 0 1rem; border-top: 1px solid rgba(255,255,255,0.06); max-height: 70vh; overflow-y: auto; }
+.rrff-mobile-menu.is-open { display: flex; }
+@media (min-width: 1024px) { .rrff-mobile-menu.is-open { display: none; } }
+.rrff-mobile-menu a { padding: 0.875rem 0; font-size: 16px; color: rgba(255,255,255,0.85); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.04); }
+.rrff-mobile-menu a:hover { color: hsl(43, 75%, 55%); }
+.rrff-mobile-menu a.sub { padding: 0.6rem 0 0.6rem 1rem; font-size: 14px; color: hsl(40,10%,70%); border-bottom: 1px solid rgba(255,255,255,0.03); }
+.rrff-mobile-menu .group-label { padding: 1.1rem 0 0.3rem; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #d7bd84; }
+.rrff-mobile-menu a.rrff-donate { margin-top: 1rem; text-align: center; border-bottom: none; }
+
+/* Match the full-width horizontal navigation on the main site. */
+@media (max-width: 767px) {
+  .rrff-nav-row {
+    height: auto;
+    flex-wrap: wrap;
+  }
+  .rrff-brand { min-height: 4rem; order: 0; }
+  .rrff-mobile-right { order: 1; }
+  .rrff-donate-mobile { min-height: 2.75rem; }
+  .rrff-nav .rrff-menu-btn,
+  .rrff-nav .rrff-mobile-menu {
+    display: none !important;
+  }
+  .rrff-nav-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    flex-basis: 100%;
+    order: 2;
+    gap: 0.25rem 0.5rem;
+    padding-block: 0.5rem 0.75rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .rrff-nav-links > a,
+  .rrff-nav-links > .rrff-dropdown > button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    width: 100%;
+    font-size: 0.875rem;
+    line-height: 1.3;
+    text-align: center;
+  }
+  .rrff-nav-links > a.rrff-donate { display: none !important; }
+  .rrff-dropdown { position: static; }
+  .rrff-dropdown-menu {
+    top: 100%;
+    left: 1rem;
+    right: 1rem;
+    min-width: 0;
+    max-height: calc(100dvh - 12rem);
+    overflow-y: auto;
+    transform: none !important;
+    transition: opacity 0.15s;
+    visibility: hidden;
+  }
+  .rrff-dropdown:not(.is-open) .rrff-dropdown-menu {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .rrff-dropdown.is-open .rrff-dropdown-menu { visibility: visible; }
+}
+@media (min-width: 768px) {
+  .rrff-nav-inner {
+    max-width: none;
+    padding-inline: clamp(1.5rem, 3vw, 4rem);
+  }
+  .rrff-brand { flex-shrink: 0; }
+  .rrff-nav-links {
+    display: flex;
+    flex: 1;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-left: clamp(2rem, 5vw, 6rem);
+  }
+  .rrff-nav-links > a,
+  .rrff-nav-links > .rrff-dropdown > button {
+    white-space: nowrap;
+  }
+  .rrff-nav .rrff-mobile-right,
+  .rrff-nav .rrff-menu-btn,
+  .rrff-nav .rrff-donate-mobile,
+  .rrff-nav .rrff-mobile-menu.is-open {
+    display: none;
+  }
+}
+@media (min-width: 768px) and (max-width: 1099px) {
+  .rrff-nav-row {
+    height: auto;
+    flex-wrap: wrap;
+  }
+  .rrff-brand { min-height: 4rem; }
+  .rrff-nav-links {
+    flex-basis: 100%;
+    margin-left: 0;
+    padding-bottom: 1rem;
+  }
+}
+
+.rrff-nav .rrff-brand span { line-height: 1.1; }

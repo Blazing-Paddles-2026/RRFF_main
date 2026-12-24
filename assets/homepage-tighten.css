@@ -67,3 +67,13 @@ div.py-16.bg-\[hsl\(0\,0\%\,6\%\)\] {
   padding-bottom: 3rem !important;
 }
 
+
+/* Faded 1884 behind the Foundation name in the homepage hero. */
+.rrff-intro h1 { position: relative; isolation: isolate; }
+.rrff-intro h1::before {
+  content: "1884"; content: "1884" / "";
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  z-index: -1; pointer-events: none; user-select: none;
+  font-size: min(38vw, 26rem); line-height: 1; letter-spacing: -0.04em;
+  color: rgba(255, 255, 255, 0.08);
+}
