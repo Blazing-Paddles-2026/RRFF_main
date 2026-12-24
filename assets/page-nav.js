@@ -27,6 +27,7 @@
       label: 'Our Events',
       items: [
         { label: 'All Events', href: '/events/' },
+        { label: 'The Final Pour, presented by First State Bank', href: '/events/#the-final-pour', note: 'Scheduled for Friday, March 12, 2027, at The Rabb House in Round Rock' },
         { label: 'National Spouse Conference · November 5–7, 2027', href: 'https://spouseconference.roundrockfirefoundation.org/', note: 'Registration opens April 1' },
         { label: 'Past Events', heading: true },
         { label: 'National Spouse Conference · November 6–8, 2026', href: '/events/#spouse-conference-2026' },
