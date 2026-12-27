@@ -68,27 +68,35 @@ div.py-16.bg-\[hsl\(0\,0\%\,6\%\)\] {
 }
 
 
-/* Oversized historical year behind the homepage hero content. */
-.rrff-intro {
-  position: relative;
-  isolation: isolate;
-  display: block;
-}
+/* Restore the June 17, 2026 homepage watermark geometry, as retained
+   through November: one light-weight background year, lower-right.
+   Retain the current antique-gold color requested for this revision. */
 .rrff-intro h1::before { content: none; }
-.rrff-intro::before {
+main > section.min-h-screen:has(.rrff-intro)::before {
   content: "1884"; content: "1884" / "";
   position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  z-index: -1;
-  font-family: var(--rrff-title);
+  right: 3rem;
+  bottom: 16rem;
+  z-index: 1;
+  font-family: Georgia, "Times New Roman", serif;
   font-weight: 300;
-  font-size: min(45vw, 40rem);
-  line-height: .85;
-  letter-spacing: -.045em;
+  font-size: 16rem;
+  line-height: 1;
+  letter-spacing: -1.2rem;
   color: rgba(157, 131, 70, .28);
-  white-space: nowrap;
   pointer-events: none;
   user-select: none;
+  white-space: nowrap;
+}
+@media (max-width: 768px) {
+  /* The old mobile bottom offset cleared a card row which no longer exists.
+     Keep the identical original numeral size and tracking behind current copy. */
+  main > section.min-h-screen:has(.rrff-intro)::before {
+    right: 1rem;
+    bottom: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 9rem;
+    letter-spacing: -.6rem;
+  }
 }
