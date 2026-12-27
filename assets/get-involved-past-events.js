@@ -64,6 +64,9 @@
       actions.innerHTML = '<button type="button" disabled>Registration opens April 1</button><a href="https://spouseconference.roundrockfirefoundation.org/" target="_blank" rel="noopener noreferrer">Conference details<span aria-hidden="true"> →</span></a>';
       spouse.querySelector('a').replaceWith(actions);
     }
+    var finalPour = document.createElement('div');
+    finalPour.innerHTML = '<div class="bg-[hsl(0,0%,10%)] border border-white/[0.06] rounded-xl p-6 flex flex-col md:flex-row md:items-center gap-4"><div class="flex-1"><span class="text-gold text-xs font-semibold uppercase tracking-wider">March 12, 2027</span><h4 class="text-white text-lg font-semibold">The Final Pour, presented by First State Bank</h4><p class="text-white/40 text-sm">A blind tasting of 16 bourbons at The Rabb House in Round Rock.</p></div><a href="/events/#the-final-pour" class="text-gold text-sm font-medium">Event details</a></div>';
+    list.prepend(finalPour);
     var completed = [spousePast, blazing, foundation];
     for (var j = 0; j < completed.length; j++) {
       var wrapper = completed[j];

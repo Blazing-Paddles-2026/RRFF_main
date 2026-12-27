@@ -55,11 +55,11 @@
           <div class="rrff-newsletter-trust">
             <span>${calendarIcon} A few times a year</span>
             <span>${noSpamIcon} No spam</span>
-            <span>${lockIcon} Email stays private</span>
+            <span>${lockIcon} Email preferences respected</span>
           </div>
         </div>
 
-        <p class="rrff-newsletter-note">Unsubscribe anytime with one click.</p>
+        <p class="rrff-newsletter-note">Unsubscribe anytime. Signup is processed through Mailchimp. <a href="/privacy/">Privacy Policy</a>.</p>
       </div>
     `;
     return wrap;

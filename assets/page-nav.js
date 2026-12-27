@@ -21,6 +21,7 @@
         { label: 'The 1884 Fund – Crisis Relief', href: '/#/the-1884-fund' },
         { label: 'Mental Health Support', href: '/sponsor/programs/wellness-peer-support/' },
         { label: 'Community-Centered Giving', href: '/sponsor/programs/community-outreach/' },
+        { label: 'RRFF Legacy Education Fund', href: '/sponsor/programs/legacy-education-fund/' },
       ],
     },
     events: {
