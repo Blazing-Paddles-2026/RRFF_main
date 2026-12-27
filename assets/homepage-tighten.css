@@ -83,7 +83,7 @@ main > section.min-h-screen:has(.rrff-intro) > div.pt-32 { width: 100%; }
   justify-self: end;
   font-family: var(--rrff-title);
   font-weight: 300;
-  font-size: clamp(4rem, 19vw, 7rem);
+  font-size: clamp(5rem, 28vw, 11rem);
   line-height: .85;
   letter-spacing: -.045em;
   color: rgba(157, 131, 70, .28);
@@ -97,7 +97,9 @@ main > section.min-h-screen:has(.rrff-intro) > div.pt-32 { width: 100%; }
   }
   .rrff-intro::after {
     justify-self: center;
-    font-size: clamp(5rem, 13vw, 12rem);
+    font-size: clamp(13rem, 22vw, 21rem);
+    transform: scaleX(.82);
+    transform-origin: center;
   }
 }
 @media (max-width: 1099px) {
