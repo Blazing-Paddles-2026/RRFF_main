@@ -68,43 +68,27 @@ div.py-16.bg-\[hsl\(0\,0\%\,6\%\)\] {
 }
 
 
-/* Keep the historical year separate from the headline so the name stays legible. */
-.rrff-intro h1::before { content: none; }
-main > section.min-h-screen:has(.rrff-intro) > div.pt-32 { width: 100%; }
+/* Oversized historical year behind the homepage hero content. */
 .rrff-intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: center;
-}
-.rrff-intro > div { min-width: 0; }
-.rrff-intro::after {
-  content: "1884"; content: "1884" / "";
+  position: relative;
+  isolation: isolate;
   display: block;
-  justify-self: end;
+}
+.rrff-intro h1::before { content: none; }
+.rrff-intro::before {
+  content: "1884"; content: "1884" / "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: -1;
   font-family: var(--rrff-title);
   font-weight: 300;
-  font-size: clamp(5rem, 28vw, 11rem);
+  font-size: min(45vw, 40rem);
   line-height: .85;
   letter-spacing: -.045em;
   color: rgba(157, 131, 70, .28);
+  white-space: nowrap;
   pointer-events: none;
   user-select: none;
-}
-@media (min-width: 1100px) {
-  .rrff-intro {
-    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-    gap: clamp(1.5rem, 3vw, 3rem);
-  }
-  .rrff-intro::after {
-    justify-self: center;
-    font-size: clamp(13rem, 22vw, 21rem);
-    transform: scaleX(.82);
-    transform-origin: center;
-  }
-}
-@media (max-width: 1099px) {
-  .rrff-intro::after {
-    margin-top: -.65rem;
-    margin-right: .5rem;
-  }
 }
