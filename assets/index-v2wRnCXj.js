@@ -30,7 +30,7 @@ Please change the parent <Route path="${k}"> to <Route path="${k==="/"?"*":`${k}
   ],
   [
     "Community-Centered Giving",
-    "A print shop can produce signs for a fundraiser. An employer can give a team time to volunteer. Some of the most useful gifts a business can offer are the things it does every day.",
+    "Local businesses and residents support Foundation programs through event sponsorships, donated services and volunteer opportunities.",
     "/sponsor/programs/community-outreach/",
     "Explore Community-Centered Giving"
   ],
