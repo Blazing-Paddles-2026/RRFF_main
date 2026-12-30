@@ -1,0 +1,24 @@
+/* Homepage polish: one type system (matches subpages) and button-style section links. */
+main, main p, main li, main span, main a, main button { font-family: Inter, system-ui, sans-serif !important; }
+main h1, main h2, main h3, main blockquote,
+main > section.min-h-screen h1 { font-family: 'Playfair Display', Georgia, serif !important; letter-spacing: -.01em; }
+main > section.min-h-screen h1 { font-weight: 700; }
+main h2 { font-weight: 700; }
+main h3 { font-weight: 600; }
+main p { line-height: 1.7; }
+
+/* Text links at the bottom of cards become buttons. */
+main a.rrff-btn {
+  display: inline-flex !important; align-items: center; gap: .4rem;
+  min-height: 44px; padding: .65rem 1.35rem !important;
+  border-radius: 999px; border: 1px solid #9d8346 !important;
+  background: transparent; color: #9d8346 !important;
+  font-size: .9rem !important; font-weight: 600 !important;
+  text-decoration: none !important; box-shadow: none !important;
+  transition: background .18s, color .18s;
+}
+main a.rrff-btn:hover, main a.rrff-btn:focus-visible { background: #9d8346; color: #111 !important; text-decoration: none !important; }
+main .bg-white a.rrff-btn, main section:not([class*="bg-[hsl(220"]) a.rrff-btn.on-light { color: #771720 !important; border-color: #771720 !important; }
+main a.rrff-btn.on-light:hover { background: #771720 !important; color: #fff !important; }
+main a.rrff-btn.on-dark { color: #d7bd84 !important; border-color: #d7bd84 !important; }
+main a.rrff-btn.on-dark:hover { background: #d7bd84; color: #111 !important; }
