@@ -100,6 +100,7 @@ input,textarea{color:var(--ink)}
 h1,h2,h3{-webkit-text-fill-color:var(--ink)}
 .label,.hero-date strong,.event-facts dt{-webkit-text-fill-color:var(--gold)}
 .btn,.btn:hover{-webkit-text-fill-color:#080808}
+.inquiry-toggle{background:transparent;border:0;border-bottom:1px solid var(--gold);padding:0 0 2px;font:inherit;color:var(--gold-hi);text-align:left}.inquiry-toggle:hover{color:#fff;border-color:#fff}
 </style>
 </head>
 <body>
@@ -157,8 +158,8 @@ h1,h2,h3{-webkit-text-fill-color:var(--ink)}
 <div class="partner-layout">
 <div class="photo-frame partner-image"><img src="assets/paddles.png" alt="The Final Pour A and B voting paddles" width="1122" height="1402" loading="lazy"></div>
 <div class="partner-copy"><span class="label">Partnerships</span><h2>Become a Final Pour Partner.</h2><p>Interested in sponsoring The Final Pour? We invite you to discover our exclusive partnership opportunities.</p>
-<button type="button" id="explore" class="btn" aria-controls="inquiry" aria-expanded="false">Explore Partnership Opportunities</button>
-<p class="secondary">Already a committed partner? <a class="text-link" href="https://ctxcf.fcsuite.com/erp/donate/list/event?event_date_id=1727">Complete your sponsorship</a></p>
+<a class="btn" href="https://ctxcf.fcsuite.com/erp/donate/list/event?event_date_id=1727">Complete Your Sponsorship</a>
+<p class="secondary"><button type="button" id="explore" class="text-link inquiry-toggle" aria-controls="inquiry" aria-expanded="false">Explore Sponsorship Options</button></p>
 </div>
 </div>
 <div class="form-panel" id="inquiry" hidden>
