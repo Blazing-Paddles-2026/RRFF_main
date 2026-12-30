@@ -47,7 +47,7 @@
         '</svg>',
       '</a>',
       '<p class="text-[hsl(220,15%,50%)] text-xs border-t border-[hsl(40,15%,90%)] pt-3 mt-3">',
-        'Media Contact: Diedra Brownell, Executive Director &amp; President — ',
+        'Media Contact: Diedra Brownell, Executive Director — ',
         'press@roundrockfirefoundation.org — (512) 632-7848',
       '</p>'
     ].join('');
