@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The Final Pour, presented by First State Bank. A private blind bourbon championship benefiting Round Rock Fire Foundation, March 12, 2027.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#080808">
+<title>The Final Pour | Presented by First State Bank</title>
+<style>
+@font-face{font-family:Bodoni;src:url('assets/bodoni.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:Manrope;src:url('assets/manrope-regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:Manrope;src:url('assets/manrope-bold.ttf') format('truetype');font-weight:700;font-display:swap}
+:root{--black:#080808;--ink:#f2ede4;--muted:#aaa39a;--bronze:#302a21;--surface:#141310;--gold:#c5a46d}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:25px}body{margin:0;background:var(--black);color:var(--ink);font:400 16px/1.75 Manrope,Arial,sans-serif}img{display:block;max-width:100%;height:auto}button,input,textarea{font:inherit}a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:5px}button{cursor:pointer}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Bodoni,Georgia,serif;font-weight:400;letter-spacing:-.035em;line-height:1.05}h1{font-size:clamp(3.15rem,5.2vw,5.25rem)}h2{font-size:clamp(2.7rem,4.6vw,4.6rem)}h3{font-size:clamp(1.75rem,2.4vw,2.25rem)}p{color:var(--muted);max-width:65ch}p+p{margin-top:1.05rem}.label{font-size:.78rem;text-transform:uppercase;letter-spacing:.21em;line-height:1.55;color:var(--muted);display:block}.container{width:min(1280px,calc(100% - 112px));margin:0 auto}.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:50px;padding:15px 24px;border:1px solid var(--gold);background:var(--gold);color:var(--black);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;line-height:1.4;transition:background .18s,border-color .18s}.btn:hover{background:#dec18c;border-color:#dec18c}.text-link{border-bottom:1px solid #8d7c61;padding-bottom:2px}.text-link:hover{color:var(--ink);border-color:var(--ink)}.skip{position:absolute;top:0;left:10px;transform:translateY(-120%);padding:10px 18px;background:var(--gold);color:var(--black);z-index:5}.skip:focus{transform:none}
+header{background:#000;border-bottom:1px solid var(--bronze)}.nav{display:flex;align-items:center;min-height:98px;gap:36px}.brand{width:132px;height:82px;display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden}.brand img{height:126px;width:126px;max-width:none;object-fit:contain}.nav-links{display:flex;align-items:center;flex:1;justify-content:flex-end;gap:26px;font-size:.78rem;white-space:nowrap;color:#d0c8bc}.nav-links a:hover{color:#fff}.nav .btn{white-space:nowrap}.nav-toggle{display:none;background:none;color:var(--ink);border:1px solid var(--bronze);padding:9px 14px}
+.hero{background:#000;border-bottom:1px solid var(--bronze)}.hero-grid{display:grid;grid-template-columns:56% 44%;min-height:680px;max-width:1600px;margin:auto}.hero-copy{padding:24px 5.5% 48px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.event-logo{width:min(350px,70%);aspect-ratio:1;object-fit:contain;margin:-8px auto 0}.hero-copy h1{margin:-5px 0 15px}.hero-copy .intro{max-width:34rem;margin:0 auto;color:#c5bdb0;font-size:1rem}.hero-date{margin:23px 0 20px;display:grid;gap:2px;font-size:.9rem}.hero-date strong{font-weight:700;letter-spacing:.14em;text-transform:uppercase}.hero-date span{color:#c3b8aa}.hero-photo{position:relative;min-width:0;overflow:hidden;background:#120e0a}.hero-photo img{width:100%;height:100%;position:absolute;object-fit:cover;object-position:center 50%}.hero-photo:after{content:'';position:absolute;inset:0;box-shadow:inset 1px 0 var(--bronze);pointer-events:none}
+.section{padding:108px 0;border-bottom:1px solid var(--bronze)}.editorial{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(45px,8vw,118px)}.photo-frame{min-width:0;overflow:hidden;position:relative;background:#100d0a}.photo-frame img{width:100%;height:100%;object-fit:cover}.experience-photo{aspect-ratio:4/5}.copy{min-width:0}.copy .label{margin-bottom:18px}.copy h2{margin-bottom:25px}.copy p{font-size:1rem}.purpose{background:var(--surface)}.purpose .editorial{align-items:start;gap:8vw}.purpose h2{max-width:480px;margin:15px 0 24px}.programs article{padding:0 0 27px}.programs article+article{padding:27px 0 0;border-top:1px solid #3b352c}.programs h3{margin-bottom:12px}.programs p{max-width:52ch}
+.details-photo{aspect-ratio:4/5}.details h2{margin:15px 0 25px}.event-facts{display:grid;grid-template-columns:1fr 1fr;gap:22px 24px;margin:32px 0;border-top:1px solid var(--bronze);padding-top:28px}.event-facts dt{font-size:.77rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-bottom:5px}.event-facts dd{margin:0;color:var(--ink);font-size:1.05rem}.details .payment-note{margin-top:14px;font-size:.8rem;max-width:45ch}
+.partnerships{background:var(--surface)}.partner-layout{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(36px,7vw,90px);align-items:center}.partner-image{aspect-ratio:4/4.5}.partner-copy h2{margin:15px 0 22px}.partner-copy .btn{margin:28px 0 0}.partner-copy .secondary{font-size:.9rem;margin-top:20px}.form-panel{max-width:760px;margin:42px auto 0;border-top:1px solid #4a4032;padding-top:35px}.form-panel h3{margin-bottom:14px}.form-panel p{margin-bottom:23px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.field{display:flex;flex-direction:column;gap:7px}.field label{font-size:.86rem;color:#e1d9cc}.full{grid-column:1/-1}input,textarea{width:100%;padding:12px 14px;background:var(--black);color:var(--ink);border:1px solid #746b5e;border-radius:0;font-size:1rem}textarea{resize:vertical;min-height:100px}form button{margin-top:22px}form .help{font-size:.85rem;margin:14px 0 0}.form-panel[hidden]{display:none}
+.sponsors{text-align:center;padding:86px 0 96px;background:#000}.sponsors h2{margin-bottom:30px}.sponsors img{width:208px;margin:0 auto 16px}.sponsors p{margin:auto;font-size:.9rem;color:var(--muted)}footer{padding:46px 0;background:#080808}.footer-grid{display:grid;grid-template-columns:180px 1fr auto;align-items:center;gap:32px}.footer-brand{width:145px;margin:-15px 0}.footer-info{font-size:.83rem;line-height:1.85}.footer-info a:hover{text-decoration:underline}.fiscal{font-size:.8rem;line-height:1.65;margin-top:24px;padding-top:24px;border-top:1px solid var(--bronze);max-width:none;color:var(--muted)}.footer-grid .btn{justify-self:end}
+@media(max-width:1100px){.container{width:calc(100% - 64px)}.nav{gap:15px}.nav-links{gap:15px;font-size:.72rem}.nav .btn{padding:13px 14px}.brand{width:110px}.hero-grid{min-height:625px}.event-logo{width:min(300px,70%)}.hero-copy h1{font-size:clamp(3rem,5vw,4.65rem)}.section{padding:82px 0}.editorial{gap:55px}.footer-grid{grid-template-columns:130px 1fr auto}}
+@media(max-width:800px){.container{width:calc(100% - 40px)}.nav{min-height:80px;gap:12px;flex-wrap:wrap;position:relative}.brand{height:70px;width:104px;margin-right:auto}.brand img{width:107px;height:107px}.nav-toggle{display:inline-block;order:2;font-size:.77rem}.nav>.btn{order:1;font-size:.64rem;min-height:40px;padding:9px 12px}.nav-links{order:3;display:none;flex-basis:100%;padding:0 0 20px;white-space:normal;flex-wrap:wrap;justify-content:flex-start;gap:18px;font-size:.88rem}.nav-links.open{display:flex}.hero-grid{grid-template-columns:1fr;min-height:auto}.hero-copy{padding:14px 24px 42px}.event-logo{width:min(310px,78%)}.hero-copy h1{font-size:clamp(3.2rem,9vw,4.8rem)}.hero-photo{height:clamp(320px,95vw,620px)}.hero-photo img{object-position:center 55%}.section{padding:64px 0}.editorial,.partner-layout{grid-template-columns:1fr;gap:34px}.experience .photo-frame{order:2}.experience .copy{order:1}.experience-photo,.details-photo{aspect-ratio:4/4.5}.purpose .editorial{gap:30px}.partner-copy{order:1}.partner-image{order:2;aspect-ratio:5/4}.partner-image img{object-position:center 45%}.form-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr;gap:18px}.footer-brand{width:125px}.footer-grid .btn{justify-self:start}.sponsors img{width:180px}.sponsors h2{margin-bottom:25px}}
+@media(max-width:370px){.container{width:calc(100% - 28px)}.nav{gap:7px}.brand{width:82px}.nav>.btn{padding:9px 7px}.nav-toggle{padding:8px}.hero-copy{padding-inline:16px}.event-facts{grid-template-columns:1fr}.btn{max-width:100%;letter-spacing:.09em}.partner-copy .btn{font-size:.68rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.btn,.nav-toggle{font-family:Bodoni,Georgia,serif;font-size:1.125rem;font-weight:400;letter-spacing:.015em;text-transform:none}
+.nav .btn,.nav-toggle{font-size:1rem}
+@media(max-width:800px){.nav>.btn,.nav-toggle{font-size:.855rem}.partner-copy .btn,.form-panel .btn{font-size:1rem}}
+@media(max-width:370px){.nav>.btn,.nav-toggle{font-size:.815rem}.partner-copy .btn{font-size:.9rem}}
+
+/* Typographic refinement */
+body{font-size:17px;line-height:1.8;font-kerning:normal;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;font-feature-settings:"kern","liga","calt"}
+h1,h2,h3{font-kerning:normal;font-feature-settings:"kern","liga","dlig","lnum";text-wrap:balance;font-optical-sizing:auto}
+h1{font-size:clamp(3.3rem,5.6vw,5.9rem);line-height:.98;letter-spacing:-.045em}
+h1 br+*{}
+h2{font-size:clamp(2.8rem,4.8vw,4.9rem);line-height:1;letter-spacing:-.04em}
+h3{letter-spacing:-.02em;line-height:1.12}
+p{text-wrap:pretty;line-height:1.85;font-size:1.02rem}
+.hero-copy .intro{font-size:1.1rem;line-height:1.75;color:#d6cdbf;max-width:30rem}
+.label{font-family:Bodoni,Georgia,serif;font-size:1.02rem;text-transform:none;letter-spacing:.2em;font-feature-settings:"smcp","c2sc","kern";color:var(--gold);display:flex;align-items:center;gap:16px}
+.label:before{content:"";width:38px;height:1px;background:var(--gold);flex:none}
+.hero-date{margin:26px 0 24px;gap:6px}
+.hero-date strong{font-family:Bodoni,Georgia,serif;font-weight:400;font-size:1.55rem;letter-spacing:.14em;font-feature-settings:"smcp","c2sc","lnum";text-transform:none;color:var(--gold)}
+.hero-date span{font-family:Bodoni,Georgia,serif;font-size:1.1rem;letter-spacing:.1em;color:#d6cdbf}
+.nav-links{font-family:Bodoni,Georgia,serif;font-size:1.02rem;letter-spacing:.14em;font-feature-settings:"smcp","c2sc";gap:30px}
+.nav-links a{position:relative;padding-bottom:4px}
+.nav-links a:after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--gold);transition:right .25s}
+.nav-links a:hover:after{right:0}
+.copy h2:after,.partner-copy h2:after{content:"";display:block;width:56px;height:1px;background:var(--gold);margin-top:26px}
+.copy>p:first-of-type:not(:only-of-type)::first-letter{font-family:Bodoni,Georgia,serif;color:var(--gold)}
+.programs h3{font-size:clamp(1.9rem,2.6vw,2.5rem);color:var(--ink)}
+.event-facts dt{font-family:Bodoni,Georgia,serif;font-size:.98rem;letter-spacing:.16em;font-feature-settings:"smcp","c2sc";text-transform:none;color:var(--gold)}
+.event-facts dd{font-family:Bodoni,Georgia,serif;font-size:1.9rem;line-height:1.1;font-feature-settings:"lnum","kern";letter-spacing:-.01em}
+.details .copy>p:first-of-type{font-family:Bodoni,Georgia,serif;font-size:1.45rem;line-height:1.4;color:var(--ink);letter-spacing:.01em}
+.details .payment-note{font-size:.85rem}
+.field label{font-family:Bodoni,Georgia,serif;font-size:1.02rem;letter-spacing:.02em}
+.sponsors h2{font-size:clamp(2.6rem,4vw,4rem)}
+.sponsors p{font-family:Bodoni,Georgia,serif;font-size:1.15rem;letter-spacing:.08em;font-feature-settings:"smcp","c2sc";color:#d6cdbf}
+.footer-info{font-family:Bodoni,Georgia,serif;font-size:1.02rem;letter-spacing:.04em}
+.fiscal{font-size:.85rem}
+.btn{letter-spacing:.06em;font-feature-settings:"smcp","c2sc";font-size:1.2rem;padding:14px 30px}
+.nav .btn{font-size:1.08rem}
+@media(max-width:800px){.nav-links{font-size:1.1rem}.label{font-size:.95rem}.event-facts dd{font-size:1.6rem}.nav>.btn{font-size:.95rem}.nav-toggle{font-size:.95rem}.partner-copy .btn,.form-panel .btn{font-size:1.1rem}}
+@media(max-width:370px){.btn{letter-spacing:.03em}}
+
+/* Bolder pass */
+:root{--muted:#cfc7bb;--ink:#fbf7ef}
+body{font-weight:400}
+p{color:#d4ccc0}
+h1,h2,h3{-webkit-text-stroke:.022em currentColor;paint-order:stroke fill;text-shadow:0 0 .5px currentColor}
+h3{-webkit-text-stroke:.018em currentColor}
+.label,.nav-links,.btn,.nav-toggle,.event-facts dt,.hero-date strong,.hero-date span,.sponsors p,.footer-info,.field label{-webkit-text-stroke:.03em currentColor}
+.event-facts dd,.details .copy>p:first-of-type{-webkit-text-stroke:.022em currentColor}
+.hero-copy .intro{color:#e6dfd2;font-weight:700}
+.copy p,.programs p,.partner-copy p{color:#ddd5c8}
+.payment-note,.fiscal,form .help{font-weight:700}
+.btn{border-width:2px}
+.label:before,.copy h2:after,.partner-copy h2:after{height:2px}
+.nav-links{color:#efe8dc}
+
+/* Color system */
+:root{--ink:#f6f0e4;--body:#e2d9c9;--gold:#d4b077;--gold-hi:#e6c88f}
+body{color:var(--ink)}
+h1,h2,h3{color:var(--ink)}
+p,.copy p,.programs p,.partner-copy p,.hero-copy .intro,.sponsors p{color:var(--body)}
+.hero-date strong,.label,.event-facts dt{color:var(--gold)}
+.hero-date span,.event-facts dd,.details .copy>p:first-of-type{color:var(--ink)}
+.nav-links,.nav-links a,.footer-info a,.field label{color:var(--ink)}
+.nav-links a:hover,.footer-info a:hover{color:var(--gold-hi)}
+.text-link{color:var(--gold-hi);border-color:var(--gold)}
+.text-link:hover{color:#fff;border-color:#fff}
+.btn,.btn:visited{background:var(--gold);border-color:var(--gold);color:#080808;-webkit-text-stroke:.02em #080808}
+.btn:hover{background:var(--gold-hi);border-color:var(--gold-hi);color:#080808}
+.nav-toggle{color:var(--ink);border-color:var(--gold)}
+.payment-note,.fiscal,form .help{color:#c9bfae}
+.label:before,.copy h2:after,.partner-copy h2:after{background:var(--gold)}
+input,textarea{color:var(--ink)}
+
+/* Fix: remove gold first letters; lock all lettering to its intended color */
+.copy>p:first-of-type::first-letter,.copy p::first-letter,p::first-letter{color:inherit!important;font-family:inherit!important}
+h1,h2,h3{-webkit-text-fill-color:var(--ink)}
+.label,.hero-date strong,.event-facts dt{-webkit-text-fill-color:var(--gold)}
+.btn,.btn:hover{-webkit-text-fill-color:#080808}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<nav class="container nav" aria-label="Main navigation">
+<a class="brand" href="https://www.roundrockfirefoundation.org" aria-label="Round Rock Fire Foundation home"><img src="assets/rrff-logo.png" alt="Round Rock Fire Foundation"></a>
+<div id="nav-links" class="nav-links"><a href="#experience">The Experience</a><a href="#purpose">Our Purpose</a><a href="#details">Event Details</a><a href="#partnerships">Partnerships</a><a href="#sponsors">Our Sponsors</a></div>
+<a class="btn" href="https://ctxcf.fcsuite.com/erp/donate/list/event?event_date_id=1726">Reserve Your Place</a>
+<button type="button" class="nav-toggle" aria-controls="nav-links" aria-expanded="false">Menu</button>
+</nav>
+</header>
+<main id="main">
+<section class="hero" aria-label="The Final Pour, presented by First State Bank">
+<div class="hero-grid">
+<div class="hero-copy">
+<img class="event-logo" src="assets/event-logo.png" alt="The Final Pour: A private blind bourbon championship, presented by First State Bank" width="2048" height="2048">
+<h1>Eight bourbons.<br>One winning pour.</h1>
+<p class="intro">A private blind bourbon championship benefiting the Round Rock Fire Foundation.</p>
+<div class="hero-date"><strong>March 12, 2027</strong><span>The Rabb House · Round Rock, Texas</span></div>
+<a class="btn" href="https://ctxcf.fcsuite.com/erp/donate/list/event?event_date_id=1726">Reserve Your Place</a>
+</div>
+<div class="hero-photo"><img src="assets/hero.jpg" alt="Amber bourbon in a tasting glass resting on an oak barrel" width="620" height="876" fetchpriority="high"></div>
+</div>
+</section>
+<section id="experience" class="section experience">
+<div class="container editorial">
+<div class="photo-frame experience-photo"><img src="assets/experience.jpg" alt="Bourbon tasting glasses arranged on a dark table" width="572" height="886" loading="lazy"></div>
+<div class="copy"><span class="label">The Experience</span><h2>The championship</h2>
+<p>Guests taste each pair of bourbons without seeing the labels.</p>
+<p>In each round, guests raise a paddle to vote for their favorite. The winner of each matchup advances until one bourbon wins the championship.</p>
+<p>Hors d'oeuvres will be served throughout the evening, with time between rounds for food and conversation.</p>
+</div>
+</div>
+</section>
+<section id="purpose" class="section purpose">
+<div class="container editorial">
+<div class="copy"><span class="label">Our Purpose</span><h2>Support firefighter families.</h2><p>The Final Pour benefits the Round Rock Fire Foundation.</p></div>
+<div class="programs"><article><h3>The 1884 Fund</h3><p>Your sponsorship helps establish The 1884 Fund so Round Rock firefighter families can get emergency assistance with medical travel, lodging and disaster recovery.</p></article>
+<article><h3>National Spouse Conference</h3><p>Your support also brings firefighters and their spouses or partners together for hands-on fire service training and relationship education.</p></article></div>
+</div>
+</section>
+<section id="details" class="section details">
+<div class="container editorial">
+<div class="copy"><span class="label">Event Details</span><h2>March 12, 2027</h2><p>The Rabb House<br>Round Rock, Texas</p>
+<dl class="event-facts"><div><dt>Doors</dt><dd>5:30 p.m.</dd></div><div><dt>Event</dt><dd>6:00 p.m.</dd></div><div><dt>Individual admission</dt><dd>$250</dd></div></dl>
+<a class="btn" href="https://ctxcf.fcsuite.com/erp/donate/list/event?event_date_id=1726">Reserve Your Place</a>
+<p class="payment-note">Reservations are processed through Central Texas Community Foundation (CTXCF).</p>
+</div>
+<div class="photo-frame details-photo"><img src="assets/details.jpg" alt="Hors d'oeuvres arranged on serving platters in warm lighting" width="516" height="922" loading="lazy"></div>
+</div>
+</section>
+<section class="section partnerships" id="partnerships">
+<div class="container">
+<div class="partner-layout">
+<div class="photo-frame partner-image"><img src="assets/paddles.png" alt="The Final Pour A and B voting paddles" width="1122" height="1402" loading="lazy"></div>
+<div class="partner-copy"><span class="label">Partnerships</span><h2>Become a Final Pour Partner.</h2><p>Interested in sponsoring The Final Pour? We invite you to discover our exclusive partnership opportunities.</p>
+<button type="button" id="explore" class="btn" aria-controls="inquiry" aria-expanded="false">Explore Partnership Opportunities</button>
+<p class="secondary">Already a committed partner? <a class="text-link" href="https://ctxcf.fcsuite.com/erp/donate/list/event?event_date_id=1727">Complete your sponsorship</a></p>
+</div>
+</div>
+<div class="form-panel" id="inquiry" hidden>
+<h3>Partnership inquiries</h3><p>Request information about partnership opportunities. Your inquiry will open in your email application for you to review and send to the Foundation.</p>
+<form id="partner-form">
+<div class="form-grid"><div class="field"><label for="contact">Contact name (required)</label><input id="contact" name="contact" autocomplete="name" required></div><div class="field"><label for="business">Business or organization (required)</label><input id="business" name="business" autocomplete="organization" required></div><div class="field"><label for="email">Email address (required)</label><input id="email" name="email" type="email" autocomplete="email" required></div><div class="field"><label for="phone">Phone number (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div><div class="field full"><label for="questions">Questions or additional information (optional)</label><textarea id="questions" name="questions" rows="4"></textarea></div></div>
+<button type="submit" class="btn">Prepare Partnership Inquiry</button><p id="form-status" class="help" role="status"></p><p class="help">Or email <a class="text-link" href="mailto:Info@roundrockfirefoundation.org">Info@roundrockfirefoundation.org</a> directly.</p>
+</form></div></div>
+</section>
+<section class="sponsors" id="sponsors"><div class="container"><h2>Our Sponsors</h2><img src="assets/pipes-and-drums.png" alt="Round Rock Fire Department Pipes and Drums" width="612" height="612" loading="lazy"><p>Round Rock Fire Department Pipes and Drums</p></div></section>
+</main>
+<footer><div class="container"><div class="footer-grid"><a href="https://www.roundrockfirefoundation.org"><img class="footer-brand" src="assets/rrff-logo.png" alt="Round Rock Fire Foundation"></a><div class="footer-info"><a href="https://www.roundrockfirefoundation.org">roundrockfirefoundation.org</a><br><a href="mailto:Info@roundrockfirefoundation.org">Info@roundrockfirefoundation.org</a></div><a class="btn" href="https://ctxcf.fcsuite.com/erp/donate/list/event?event_date_id=1726">Reserve Your Place</a></div><p class="fiscal">Donations to the Round Rock Fire Foundation are processed through their fiscal sponsor and 501c3, Central Texas Community Foundation (CTXCF).</p></div></footer>
+<script>
+const navToggle=document.querySelector('.nav-toggle'),navLinks=document.getElementById('nav-links');
+navToggle.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');navToggle.setAttribute('aria-expanded',String(open));navToggle.textContent=open?'Close':'Menu'});
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');navToggle.setAttribute('aria-expanded','false');navToggle.textContent='Menu'}));
+const trigger=document.getElementById('explore'),panel=document.getElementById('inquiry');
+trigger.addEventListener('click',()=>{const open=panel.hidden;panel.hidden=!open;trigger.setAttribute('aria-expanded',String(open));if(open){document.getElementById('contact').focus({preventScroll:true});panel.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
+document.getElementById('partner-form').addEventListener('submit',event=>{event.preventDefault();const f=new FormData(event.currentTarget);const lines=['Hello Round Rock Fire Foundation,','I am interested in partnership opportunities for The Final Pour.','','Contact name: '+f.get('contact'),'Business or organization: '+f.get('business'),'Email: '+f.get('email'),'Phone: '+(f.get('phone')||'Not provided'),'Questions: '+(f.get('questions')||'None')];document.getElementById('form-status').textContent='Please review and send the inquiry in your email application. If it does not open, use the email address below.';window.location.href='mailto:Info@roundrockfirefoundation.org?subject='+encodeURIComponent('The Final Pour | Partnership Inquiry')+'&body='+encodeURIComponent(lines.join('\n'))});
+</script>
+</body>
+</html>
