@@ -1,24 +1,229 @@
-/* Homepage polish: one type system (matches subpages) and button-style section links. */
-main, main p, main li, main span, main a, main button { font-family: Inter, system-ui, sans-serif !important; }
-main h1, main h2, main h3, main blockquote,
-main > section.min-h-screen h1 { font-family: 'Playfair Display', Georgia, serif !important; letter-spacing: -.01em; }
-main > section.min-h-screen h1 { font-weight: 700; }
-main h2 { font-weight: 700; }
-main h3 { font-weight: 600; }
-main p { line-height: 1.7; }
-
-/* Text links at the bottom of cards become buttons. */
-main a.rrff-btn {
-  display: inline-flex !important; align-items: center; gap: .4rem;
-  min-height: 44px; padding: .65rem 1.35rem !important;
-  border-radius: 999px; border: 1px solid #9d8346 !important;
-  background: transparent; color: #9d8346 !important;
-  font-size: .9rem !important; font-weight: 600 !important;
-  text-decoration: none !important; box-shadow: none !important;
-  transition: background .18s, color .18s;
+/* RRFF homepage only — normal links on interior routes remain unchanged. */
+body.rrff-home main {
+  font-family: var(--rrff-body);
 }
-main a.rrff-btn:hover, main a.rrff-btn:focus-visible { background: #9d8346; color: #111 !important; text-decoration: none !important; }
-main .bg-white a.rrff-btn, main section:not([class*="bg-[hsl(220"]) a.rrff-btn.on-light { color: #771720 !important; border-color: #771720 !important; }
-main a.rrff-btn.on-light:hover { background: #771720 !important; color: #fff !important; }
-main a.rrff-btn.on-dark { color: #d7bd84 !important; border-color: #d7bd84 !important; }
-main a.rrff-btn.on-dark:hover { background: #d7bd84; color: #111 !important; }
+body.rrff-home main :is(h1,h2,h3,h4),
+body.rrff-home main :is(h1,h2,h3,h4) span {
+  font-family: var(--rrff-title) !important;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-wrap: balance;
+}
+body.rrff-home main :is(p,li,blockquote) {
+  font-family: var(--rrff-body) !important;
+  line-height: 1.65;
+}
+body.rrff-home main p span,
+body.rrff-home main blockquote span {
+  font-family: inherit;
+}
+body.rrff-home main .rrff-intro h1 {
+  font-size: clamp(2.65rem, 6vw, 5.4rem);
+  line-height: 1.02;
+  margin-bottom: .9rem;
+}
+body.rrff-home main .rrff-intro h1 span { font: inherit; }
+body.rrff-home main .rrff-intro .rrff-tagline {
+  color: #FFFFFF !important;
+  font-size: clamp(.95rem, 1.4vw, 1.15rem);
+  line-height: 1.55;
+  margin: 1.1rem auto 1.6rem;
+}
+body.rrff-home main .rrff-intro [data-rrff-opening] {
+  font-family: var(--rrff-title) !important;
+  font-size: clamp(1.55rem, 3vw, 2.4rem) !important;
+  line-height: 1.25 !important;
+  text-wrap: balance;
+  max-width: 36ch !important;
+  margin-inline: auto;
+}
+body.rrff-home main .rrff-intro [data-rrff-opening]+p {
+  max-width: 42rem;
+  font-size: clamp(1rem, 1.65vw, 1.15rem);
+  line-height: 1.65;
+  margin-inline: auto;
+  text-wrap: balance;
+}
+/* One button treatment; background and wording literally exchange colors. */
+body.rrff-home :is(a,button).rrff-home-cta {
+  box-sizing: border-box;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-height: 44px;
+  padding: .7rem 1.15rem !important;
+  color: #111111 !important;
+  background: #9D8346 !important;
+  border: 1px solid #9D8346 !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  font-family: var(--rrff-ui) !important;
+  font-size: .875rem !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+  letter-spacing: normal !important;
+  text-align: center;
+  text-decoration: none !important;
+  text-transform: none !important;
+  white-space: normal;
+  transition: background-color .18s ease, color .18s ease;
+}
+body.rrff-home :is(a,button).rrff-home-cta:not(:disabled):is(:hover,:focus-visible) {
+  background: #111111 !important;
+  color: #9D8346 !important;
+  border-color: #9D8346 !important;
+  text-decoration: none !important;
+}
+body.rrff-home .rrff-home-cta:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #9D8346 !important;
+}
+body.rrff-home button.rrff-home-cta:disabled { opacity: .62; cursor: not-allowed; }
+body.rrff-home .rrff-intro .flex.flex-wrap {
+  justify-content: center;
+  gap: .75rem;
+  margin-bottom: 0 !important;
+}
+body.rrff-home .rrff-intro .rrff-home-cta {
+  min-width: 10.25rem;
+}
+/* Center the year as a wide, low-contrast watermark behind the hero. */
+body.rrff-home main > section.min-h-screen:has(.rrff-intro) {
+  min-height: 0 !important;
+  isolation: isolate;
+  background: #111111 !important;
+}
+/* Keep the black hero flat; white and gold provide the visual contrast. */
+body.rrff-home main > section.min-h-screen:has(.rrff-intro) > div.absolute {
+  background: none !important;
+}
+body.rrff-home .rrff-intro h1,
+body.rrff-home .rrff-intro [data-rrff-opening] {
+  color: #FFFFFF !important;
+}
+body.rrff-home .rrff-intro h1 span,
+body.rrff-home .rrff-intro .text-gold:not(a):not(button) {
+  color: #D7BD84 !important;
+}
+body.rrff-home .rrff-intro .bg-gold:not(a):not(button) {
+  background: #9D8346 !important;
+}
+body.rrff-home .rrff-intro [data-rrff-opening]+p {
+  color: rgba(255,255,255,.88) !important;
+}
+body.rrff-home main > section.min-h-screen:has(.rrff-intro) > div.pt-32 {
+  padding-bottom: clamp(2.75rem,5vw,4.75rem) !important;
+}
+body.rrff-home main > section.min-h-screen:has(.rrff-intro)::before {
+  top: 52% !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  font-family: var(--rrff-title) !important;
+  font-size: clamp(8rem,48vw,56rem) !important;
+  font-weight: 400 !important;
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+  line-height: 1;
+  letter-spacing: -.035em !important;
+  color: rgba(157,131,70,.16) !important;
+  transform: translate(-50%,-50%) !important;
+  z-index: 1;
+  pointer-events: none;
+}
+/* Restore readable rhythm without changing the existing page structure. */
+body.rrff-home main > section.py-24,
+body.rrff-home main > section.lg\:py-32 {
+  padding-block: clamp(3rem, 5vw, 4.75rem) !important;
+}
+body.rrff-home main #fund article p { margin-bottom: 1.25rem !important; }
+body.rrff-home main #fund article { min-width: 0; }
+body.rrff-home main #fund article a { max-width: 100%; }
+@media(max-width:767px) {
+  body.rrff-home main > section.min-h-screen:has(.rrff-intro) > div.pt-32 {
+    padding-top: 2.8rem !important;
+    padding-bottom: 2.5rem !important;
+  }
+  body.rrff-home .rrff-intro .flex.flex-wrap {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    max-width: 29rem;
+    margin-inline: auto;
+  }
+  body.rrff-home .rrff-intro .rrff-home-cta { min-width: 0; width: 100%; }
+}
+@media(max-width:350px) {
+  body.rrff-home .rrff-intro .flex.flex-wrap { grid-template-columns: 1fr; }
+}
+@media(prefers-reduced-motion:reduce) {
+  body.rrff-home .rrff-home-cta { transition: none; }
+}
+
+/* The header's shared red donation treatment is overridden on the homepage ONLY. */
+body.rrff-home nav[data-rrff-horizontal] a.bg-gold.rrff-home-cta {
+  background:#9D8346 !important;
+  color:#111111 !important;
+  border:1px solid #9D8346 !important;
+  box-shadow:none !important;
+}
+body.rrff-home nav[data-rrff-horizontal] a.bg-gold.rrff-home-cta:is(:hover,:focus-visible) {
+  background:#111111 !important;
+  color:#9D8346 !important;
+}
+/* Registration is visible from the hero, without changing the four primary actions. */
+body.rrff-home .rrff-home-fp-registration {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  max-width:45rem;
+  margin:2rem auto 0;
+  padding:1rem 1.25rem;
+  border:1px solid #9D8346;
+  border-radius:6px;
+  background:#171615;
+  text-align:left;
+}
+body.rrff-home .rrff-home-fp-registration strong {
+  display:block;
+  font-family:var(--rrff-title);
+  font-size:clamp(1.15rem, 1.9vw, 1.45rem);
+  font-weight:600;
+  line-height:1.25;
+  color:#fff;
+  text-wrap:balance;
+}
+body.rrff-home .rrff-home-fp-registration strong span {color:#D7BD84;}
+body.rrff-home .rrff-home-fp-registration small {
+  display:block;
+  font-family:var(--rrff-ui);
+  font-size:.81rem;
+  line-height:1.4;
+  color:#e3dfd7;
+  margin-top:.28rem;
+}
+body.rrff-home .rrff-home-fp-registration .rrff-home-cta {flex-shrink:0;}
+body.rrff-home #events .rrff-final-pour-event {background:#111111;border-radius:10px;}
+body.rrff-home #events .rrff-final-pour-event > img {background:transparent;}
+body.rrff-home #events .rrff-fp-eyebrow {
+  font-family:var(--rrff-ui) !important;
+  color:#D7BD84 !important;
+  font-size:.875rem !important;
+  font-weight:600;
+  letter-spacing:.045em;
+}
+body.rrff-home #events .rrff-fp-links {gap:.65rem;}
+@media(max-width:767px) {
+  body.rrff-home main .rrff-intro h1 {font-size:clamp(2.4rem,10.9vw,3.6rem);}
+  body.rrff-home .rrff-home-fp-registration {
+    flex-direction:column;
+    text-align:center;
+    gap:.8rem;
+    padding:.9rem;
+    margin-top:1.25rem;
+    max-width:29rem;
+  }
+  body.rrff-home .rrff-home-fp-registration .rrff-home-cta {width:100%;}
+}
