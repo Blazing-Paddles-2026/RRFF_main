@@ -89,7 +89,7 @@ body.rrff-home .rrff-intro .flex.flex-wrap {
 body.rrff-home .rrff-intro .rrff-home-cta {
   min-width: 10.25rem;
 }
-/* Center the year as a wide, low-contrast watermark behind the hero. */
+/* Plain fallback background behind the homepage hero. */
 body.rrff-home main > section.min-h-screen:has(.rrff-intro) {
   min-height: 0 !important;
   isolation: isolate;
@@ -115,23 +115,6 @@ body.rrff-home .rrff-intro [data-rrff-opening]+p {
 }
 body.rrff-home main > section.min-h-screen:has(.rrff-intro) > div.pt-32 {
   padding-bottom: clamp(2.75rem,5vw,4.75rem) !important;
-}
-body.rrff-home main > section.min-h-screen:has(.rrff-intro)::before {
-  top: 52% !important;
-  left: 50% !important;
-  right: auto !important;
-  bottom: auto !important;
-  font-family: var(--rrff-title) !important;
-  font-size: clamp(8rem,48vw,56rem) !important;
-  font-weight: 400 !important;
-  font-variant-numeric: lining-nums tabular-nums;
-  white-space: nowrap;
-  line-height: 1;
-  letter-spacing: -.035em !important;
-  color: rgba(157,131,70,.16) !important;
-  transform: translate(-50%,-50%) !important;
-  z-index: 1;
-  pointer-events: none;
 }
 /* Restore readable rhythm without changing the existing page structure. */
 body.rrff-home main > section.py-24,
@@ -314,4 +297,259 @@ body.rrff-home main > section[data-rrff-home-chap] a.rrff-home-cta {
   body.rrff-home main > section[data-rrff-home-chap] img[alt="Portrait of John Patterson"] {
     max-width:180px;
   }
+}
+
+/* Homepage photo hero — approved desktop fade and inline mobile photograph.
+   Keep the original photograph as an independent asset; no changes to interior routes. */
+body.rrff-home main > section.min-h-screen:has(.rrff-intro) {
+  --rrff-hero-gutter: clamp(2rem, 5.15vw, 6rem);
+  --rrff-hero-photo: url('/images/rrff-home-training-tower.webp');
+  position: relative;
+  background: #111111 !important;
+}
+body.rrff-home main > section.min-h-screen:has(.rrff-intro)::before {
+  content: none !important;
+}
+body.rrff-home main > section.min-h-screen:has(.rrff-intro) > div.pt-32 {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  padding-inline: var(--rrff-hero-gutter) !important;
+}
+body.rrff-home .rrff-intro {
+  position: relative;
+  text-align: left;
+  min-width: 0;
+}
+body.rrff-home .rrff-intro > div:first-child > .reveal,
+body.rrff-home .rrff-intro > div:first-child > .reveal > div {
+  min-width: 0;
+}
+body.rrff-home .rrff-intro .flex.items-center.gap-2.mb-6 {
+  justify-content: flex-start;
+  gap: .55rem;
+  margin-bottom: 1.35rem;
+  font-family: var(--rrff-ui);
+}
+body.rrff-home .rrff-intro .flex.items-center.gap-2.mb-6 > span:last-child {
+  font-size: .6875rem;
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+body.rrff-home main .rrff-intro h1 {
+  text-align: left;
+  text-wrap: normal;
+  line-height: 1.06;
+  margin: 0;
+}
+body.rrff-home main .rrff-intro .rrff-tagline,
+body.rrff-home main .rrff-intro [data-rrff-opening],
+body.rrff-home main .rrff-intro [data-rrff-opening]+p {
+  margin-inline: 0;
+  text-align: left;
+  text-wrap: wrap;
+}
+body.rrff-home main .rrff-intro .rrff-tagline span {
+  display: inline;
+}
+body.rrff-home .rrff-intro > div:first-child > .reveal > div.mb-8 {
+  margin-bottom: 1.5rem;
+}
+body.rrff-home .rrff-intro .rrff-home-fp-registration {
+  margin: 1.35rem 0 0;
+  text-align: left;
+  max-width: 34.375rem;
+  box-sizing: border-box;
+}
+body.rrff-home .rrff-home-fp-registration strong {
+  text-wrap: wrap;
+}
+body.rrff-home .rrff-home-fp-registration strong span {
+  display: block;
+  font-size: .91em;
+}
+body.rrff-home .rrff-home-fp-registration small {
+  font-size: .73rem;
+}
+body.rrff-home .rrff-intro .rrff-home-cta {
+  min-width: 0;
+}
+body.rrff-home .rrff-intro .flex.flex-wrap {
+  margin-inline: 0;
+  gap: .75rem;
+}
+body.rrff-home .rrff-intro .flex.flex-wrap > a.rrff-home-cta {
+  padding-inline: .55rem !important;
+}
+@media (min-width: 1024px) {
+  body.rrff-home main > section.min-h-screen:has(.rrff-intro)::after {
+    content: "";
+    display: block;
+    position: absolute;
+    z-index: 0;
+    top: 5rem;
+    right: 0;
+    bottom: 0;
+    width: 72.3%;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, #111111 0%, rgba(17,17,17,.985) 13%, rgba(17,17,17,.94) 22%, rgba(17,17,17,.81) 31%, rgba(17,17,17,.52) 43%, rgba(17,17,17,.22) 56%, rgba(17,17,17,.10) 70%, rgba(17,17,17,.07) 100%),
+      linear-gradient(to bottom, rgba(17,17,17,.10), transparent 15%, transparent 72%, rgba(17,17,17,.05) 89%, rgba(17,17,17,.37) 100%),
+      var(--rrff-hero-photo);
+    background-size: cover;
+    background-position: 63% 51%;
+    background-repeat: no-repeat;
+  }
+  body.rrff-home main > section.min-h-screen:has(.rrff-intro) > div.pt-32 {
+    padding-top: 8rem !important;
+    padding-bottom: clamp(3.5rem,5.5vw,5rem) !important;
+  }
+  body.rrff-home .rrff-intro {
+    width: min(49vw, 40rem);
+    max-width: 100%;
+  }
+  body.rrff-home main .rrff-intro h1 {
+    font-size: clamp(3.4rem,5.95vw,5.25rem);
+  }
+  body.rrff-home main .rrff-intro .rrff-tagline {
+    font-size: clamp(.95rem,1.34vw,1.15rem);
+    margin-block: 1.35rem 1.5rem;
+    max-width: 35rem;
+  }
+  body.rrff-home main .rrff-intro [data-rrff-opening] {
+    font-size: clamp(1.8rem,2.656vw,2.25rem) !important;
+    line-height: 1.25 !important;
+    max-width: 36rem !important;
+    margin-bottom: .6rem !important;
+  }
+  body.rrff-home main .rrff-intro [data-rrff-opening]+p {
+    font-size: clamp(1rem,1.37vw,1.15rem);
+    line-height: 1.65;
+    max-width: 34rem;
+  }
+  body.rrff-home .rrff-intro .flex.flex-wrap {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    max-width: 30.75rem;
+    justify-content: start;
+  }
+  body.rrff-home .rrff-home-fp-registration {
+    padding: .9rem 1.1rem;
+    gap: .75rem;
+  }
+  body.rrff-home .rrff-home-fp-registration strong {
+    font-size: 1.3rem;
+  }
+  body.rrff-home .rrff-home-fp-registration > div { min-width: 0; }
+  body.rrff-home .rrff-home-fp-registration .rrff-home-cta {
+    font-size: .75rem !important;
+    padding-inline: .8rem !important;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1150px) {
+  /* The existing navigation wraps at these widths; the hero remains below it. */
+  body.rrff-home main > section.min-h-screen:has(.rrff-intro) > div.pt-32 {
+    padding-top: 7.5rem !important;
+  }
+  body.rrff-home main > section.min-h-screen:has(.rrff-intro)::after {
+    top: 4.5rem;
+  }
+}
+@media (max-width: 1023px) {
+  body.rrff-home main > section.min-h-screen:has(.rrff-intro) {
+    --rrff-hero-gutter: clamp(1rem,5.13vw,2.5rem);
+  }
+  body.rrff-home main > section.min-h-screen:has(.rrff-intro) > div.pt-32 {
+    padding-top: 1.35rem !important;
+    padding-bottom: 1.4rem !important;
+  }
+  body.rrff-home .rrff-intro .flex.items-center.gap-2.mb-6 {
+    margin-bottom: 1.05rem;
+  }
+  body.rrff-home .rrff-intro .flex.items-center.gap-2.mb-6 > span:last-child {
+    font-size: .625rem;
+  }
+  body.rrff-home main .rrff-intro h1 {
+    font-size: clamp(2.1rem,10.5vw,3.6rem);
+  }
+  body.rrff-home main .rrff-intro .rrff-tagline {
+    margin: 1.1rem 0 0;
+    max-width: 35rem;
+    font-size: .9375rem;
+    line-height: 1.4;
+  }
+  /* The image sits between the title/tagline and the family statement, not below
+     the CTAs. Let the upper fade run behind the tagline, and the lower fade
+     blend into the next paragraph. */
+  body.rrff-home .rrff-intro > div:first-child > .reveal:has(> h1) {
+    isolation: isolate;
+    position: relative;
+  }
+  body.rrff-home .rrff-intro > div:first-child > .reveal:has(> h1)::after {
+    content: "";
+    position: relative;
+    z-index: -1;
+    display: block;
+    height: clamp(14rem,70.25vw,26rem);
+    margin: -5.1rem calc(-1 * var(--rrff-hero-gutter)) .5rem;
+    background-image:
+      linear-gradient(to bottom, #111111 0%, rgba(17,17,17,.965) 14%, rgba(17,17,17,.87) 28%, rgba(17,17,17,.42) 43%, rgba(17,17,17,.12) 55%, rgba(17,17,17,.03) 77%, rgba(17,17,17,.09) 89%, rgba(17,17,17,.8) 97%, #111111 100%),
+      linear-gradient(to right,rgba(17,17,17,.15),transparent 36%),
+      var(--rrff-hero-photo);
+    background-size: cover;
+    background-position: 54% 54%;
+    background-repeat: no-repeat;
+    pointer-events: none;
+  }
+  body.rrff-home main .rrff-intro [data-rrff-opening] {
+    max-width: 36rem !important;
+    font-size: clamp(1.4rem,6.41vw,1.9rem) !important;
+    line-height: 1.24 !important;
+    margin-bottom: .85rem !important;
+  }
+  body.rrff-home main .rrff-intro [data-rrff-opening]+p {
+    font-size: .97rem;
+    line-height: 1.55;
+    max-width: 34rem;
+  }
+  body.rrff-home .rrff-intro .flex.flex-wrap {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    max-width: 29rem;
+    gap: .7rem;
+  }
+  body.rrff-home .rrff-intro .flex.flex-wrap > a.rrff-home-cta {
+    width: 100%;
+    font-size: .8125rem !important;
+  }
+  body.rrff-home .rrff-intro .flex.flex-wrap > a:last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - .7rem) / 2);
+  }
+  body.rrff-home .rrff-intro .rrff-home-fp-registration {
+    flex-direction: column;
+    align-items: stretch;
+    gap: .6rem;
+    padding: .8rem;
+    margin-top: 1.35rem;
+    max-width: 29rem;
+  }
+  body.rrff-home .rrff-home-fp-registration strong {
+    font-size: 1.125rem;
+  }
+  body.rrff-home .rrff-home-fp-registration small { font-size: .66rem; }
+  body.rrff-home .rrff-home-fp-registration .rrff-home-cta {
+    width: 100%;
+    font-size: .75rem !important;
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  body.rrff-home main > section.min-h-screen:has(.rrff-intro) > div.pt-32 {
+    padding-top: 7.25rem !important;
+  }
+}
+@media (max-width:350px) {
+  body.rrff-home .rrff-intro .flex.flex-wrap { grid-template-columns: 1fr; }
+  body.rrff-home .rrff-intro .flex.flex-wrap > a:last-child { width: 100%; }
 }
