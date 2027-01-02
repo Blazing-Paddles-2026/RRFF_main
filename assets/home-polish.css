@@ -227,3 +227,18 @@ body.rrff-home #events .rrff-fp-links {gap:.65rem;}
   }
   body.rrff-home .rrff-home-fp-registration .rrff-home-cta {width:100%;}
 }
+
+/* Keep the only hero-area donation button at the far right of the header. */
+body.rrff-home main .rrff-intro .flex.flex-wrap a[href*="funit_id=1111"] {
+  display: none !important;
+}
+@media(max-width:767px) {
+  body.rrff-home .rrff-intro .flex.flex-wrap a:last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - .75rem) / 2);
+  }
+}
+@media(max-width:350px) {
+  body.rrff-home .rrff-intro .flex.flex-wrap a:last-child { width: 100%; }
+}

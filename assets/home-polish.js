@@ -18,7 +18,7 @@
       notice.className = 'rrff-home-fp-registration';
       notice.setAttribute('role', 'region');
       notice.setAttribute('aria-label', 'The Final Pour registration');
-      notice.innerHTML = '<div><strong>The Final Pour <span>· Registration is open</span></strong><small>March 12, 2027 · Presented by First State Bank</small></div><a class="rrff-home-cta" href="https://ctxcf.fcsuite.com/erp/donate/list/event?event_date_id=1726">Register for The Final Pour</a>';
+      notice.innerHTML = '<div><strong>The Final Pour <span>· Registration is open</span></strong><small>March 12, 2027 · Presented by First State Bank</small></div><a class="rrff-home-cta" href="/finalpour/">Register for The Final Pour</a>';
       intro.append(notice);
     }
     document.querySelectorAll('main > section a[href]').forEach(a => {
