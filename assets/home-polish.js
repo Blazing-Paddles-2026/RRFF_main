@@ -12,6 +12,13 @@
       document.querySelectorAll('.rrff-home-cta').forEach(el => el.classList.remove('rrff-home-cta'));
       return;
     }
+    // Identify the existing homepage section without changing its contents or position.
+    const chap = [...document.querySelectorAll('main > section')].find(section =>
+      section.querySelector('h2')?.textContent.trim() === "Chap's Corner" &&
+      section.querySelector('img[alt="Portrait of John Patterson"]') &&
+      section.querySelector('a[href*="chap.roundrockfirefoundation.org/firechaplain"]')
+    );
+    if (chap) chap.setAttribute('data-rrff-home-chap', '');
     const intro = document.querySelector('.rrff-intro');
     if (intro && !intro.querySelector('.rrff-home-fp-registration')) {
       const notice = document.createElement('div');
